@@ -1,0 +1,3146 @@
+{
+ "frame": {
+  "chars": [
+   57,
+   77,
+   199,
+   212
+  ],
+  "ghosts": [
+   79,
+   79,
+   177,
+   199
+  ]
+ },
+ "chars": {
+  "female-a": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "female-b": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "female-c": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "female-d": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "female-e": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "female-f": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "male-a": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "male-b": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "male-c": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "male-d": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "male-e": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "male-f": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  },
+  "worker": {
+   "emote-yes_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "emote-yes_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_ne": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_nw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_se": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "interact-right_sw": {
+    "frames": 4,
+    "w": 142,
+    "h": 135
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 142,
+    "h": 135
+   }
+  }
+ },
+ "ghosts": {
+  "female-b": {
+   "idle_ne": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   }
+  },
+  "female-e": {
+   "idle_ne": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   }
+  },
+  "male-c": {
+   "idle_ne": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   }
+  },
+  "male-e": {
+   "idle_ne": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_nw": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_se": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "idle_sw": {
+    "frames": 4,
+    "w": 98,
+    "h": 120
+   },
+   "walk_ne": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_nw": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_se": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   },
+   "walk_sw": {
+    "frames": 8,
+    "w": 98,
+    "h": 120
+   }
+  }
+ },
+ "furniture": {
+  "bookcaseOpenLow_ne": {
+   "bbox256": [
+    98,
+    126,
+    158,
+    199
+   ]
+  },
+  "bookcaseOpenLow_nw": {
+   "bbox256": [
+    98,
+    126,
+    158,
+    199
+   ]
+  },
+  "bookcaseOpenLow_se": {
+   "bbox256": [
+    98,
+    126,
+    158,
+    199
+   ]
+  },
+  "bookcaseOpenLow_sw": {
+   "bbox256": [
+    98,
+    126,
+    158,
+    199
+   ]
+  },
+  "cardboardBoxClosed_ne": {
+   "bbox256": [
+    108,
+    149,
+    148,
+    194
+   ]
+  },
+  "cardboardBoxClosed_nw": {
+   "bbox256": [
+    108,
+    149,
+    148,
+    194
+   ]
+  },
+  "cardboardBoxClosed_se": {
+   "bbox256": [
+    108,
+    148,
+    148,
+    194
+   ]
+  },
+  "cardboardBoxClosed_sw": {
+   "bbox256": [
+    108,
+    148,
+    148,
+    194
+   ]
+  },
+  "cardboardBoxOpen_ne": {
+   "bbox256": [
+    102,
+    141,
+    153,
+    194
+   ]
+  },
+  "cardboardBoxOpen_nw": {
+   "bbox256": [
+    105,
+    141,
+    155,
+    194
+   ]
+  },
+  "cardboardBoxOpen_se": {
+   "bbox256": [
+    105,
+    141,
+    155,
+    194
+   ]
+  },
+  "cardboardBoxOpen_sw": {
+   "bbox256": [
+    102,
+    141,
+    153,
+    194
+   ]
+  },
+  "chairCushion_ne": {
+   "bbox256": [
+    110,
+    131,
+    146,
+    194
+   ]
+  },
+  "chairCushion_nw": {
+   "bbox256": [
+    110,
+    131,
+    146,
+    194
+   ]
+  },
+  "chairCushion_se": {
+   "bbox256": [
+    110,
+    124,
+    146,
+    194
+   ]
+  },
+  "chairCushion_sw": {
+   "bbox256": [
+    110,
+    124,
+    146,
+    194
+   ]
+  },
+  "chair_ne": {
+   "bbox256": [
+    110,
+    130,
+    146,
+    194
+   ]
+  },
+  "chair_nw": {
+   "bbox256": [
+    110,
+    129,
+    146,
+    194
+   ]
+  },
+  "chair_se": {
+   "bbox256": [
+    110,
+    123,
+    146,
+    194
+   ]
+  },
+  "chair_sw": {
+   "bbox256": [
+    110,
+    123,
+    146,
+    194
+   ]
+  },
+  "computerScreen_ne": {
+   "bbox256": [
+    106,
+    144,
+    148,
+    191
+   ]
+  },
+  "computerScreen_nw": {
+   "bbox256": [
+    108,
+    144,
+    149,
+    190
+   ]
+  },
+  "computerScreen_se": {
+   "bbox256": [
+    106,
+    142,
+    148,
+    191
+   ]
+  },
+  "computerScreen_sw": {
+   "bbox256": [
+    108,
+    142,
+    150,
+    191
+   ]
+  },
+  "doorwayOpen_ne": {
+   "bbox256": [
+    102,
+    58,
+    154,
+    197
+   ]
+  },
+  "doorwayOpen_nw": {
+   "bbox256": [
+    102,
+    58,
+    154,
+    197
+   ]
+  },
+  "doorwayOpen_se": {
+   "bbox256": [
+    102,
+    58,
+    154,
+    197
+   ]
+  },
+  "doorwayOpen_sw": {
+   "bbox256": [
+    102,
+    58,
+    154,
+    197
+   ]
+  },
+  "floorFull_ne": {
+   "bbox256": [
+    37,
+    139,
+    219,
+    226
+   ]
+  },
+  "floorFull_nw": {
+   "bbox256": [
+    37,
+    139,
+    219,
+    226
+   ]
+  },
+  "floorFull_se": {
+   "bbox256": [
+    37,
+    139,
+    219,
+    226
+   ]
+  },
+  "floorFull_sw": {
+   "bbox256": [
+    37,
+    139,
+    219,
+    226
+   ]
+  },
+  "hoodModern_ne": {
+   "bbox256": [
+    95,
+    138,
+    161,
+    200
+   ]
+  },
+  "hoodModern_nw": {
+   "bbox256": [
+    95,
+    138,
+    161,
+    200
+   ]
+  },
+  "hoodModern_se": {
+   "bbox256": [
+    95,
+    130,
+    161,
+    197
+   ]
+  },
+  "hoodModern_sw": {
+   "bbox256": [
+    95,
+    130,
+    161,
+    197
+   ]
+  },
+  "kitchenBarEnd_ne": {
+   "bbox256": [
+    114,
+    131,
+    137,
+    187
+   ]
+  },
+  "kitchenBarEnd_nw": {
+   "bbox256": [
+    114,
+    133,
+    137,
+    190
+   ]
+  },
+  "kitchenBarEnd_se": {
+   "bbox256": [
+    119,
+    131,
+    142,
+    187
+   ]
+  },
+  "kitchenBarEnd_sw": {
+   "bbox256": [
+    119,
+    133,
+    142,
+    190
+   ]
+  },
+  "kitchenBar_ne": {
+   "bbox256": [
+    99,
+    124,
+    157,
+    197
+   ]
+  },
+  "kitchenBar_nw": {
+   "bbox256": [
+    99,
+    124,
+    157,
+    197
+   ]
+  },
+  "kitchenBar_se": {
+   "bbox256": [
+    99,
+    124,
+    157,
+    197
+   ]
+  },
+  "kitchenBar_sw": {
+   "bbox256": [
+    99,
+    124,
+    157,
+    197
+   ]
+  },
+  "kitchenCabinetDrawer_ne": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenCabinetDrawer_nw": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenCabinetDrawer_se": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenCabinetDrawer_sw": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenCabinetUpper_ne": {
+   "bbox256": [
+    98,
+    128,
+    157,
+    199
+   ]
+  },
+  "kitchenCabinetUpper_nw": {
+   "bbox256": [
+    99,
+    127,
+    158,
+    199
+   ]
+  },
+  "kitchenCabinetUpper_se": {
+   "bbox256": [
+    98,
+    127,
+    157,
+    198
+   ]
+  },
+  "kitchenCabinetUpper_sw": {
+   "bbox256": [
+    99,
+    127,
+    158,
+    198
+   ]
+  },
+  "kitchenCabinet_ne": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenCabinet_nw": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenCabinet_se": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenCabinet_sw": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenCoffeeMachine_ne": {
+   "bbox256": [
+    112,
+    161,
+    143,
+    192
+   ]
+  },
+  "kitchenCoffeeMachine_nw": {
+   "bbox256": [
+    113,
+    161,
+    144,
+    192
+   ]
+  },
+  "kitchenCoffeeMachine_se": {
+   "bbox256": [
+    112,
+    158,
+    143,
+    192
+   ]
+  },
+  "kitchenCoffeeMachine_sw": {
+   "bbox256": [
+    113,
+    158,
+    144,
+    192
+   ]
+  },
+  "kitchenFridgeLarge_ne": {
+   "bbox256": [
+    86,
+    63,
+    166,
+    204
+   ]
+  },
+  "kitchenFridgeLarge_nw": {
+   "bbox256": [
+    90,
+    63,
+    170,
+    204
+   ]
+  },
+  "kitchenFridgeLarge_se": {
+   "bbox256": [
+    86,
+    62,
+    166,
+    202
+   ]
+  },
+  "kitchenFridgeLarge_sw": {
+   "bbox256": [
+    90,
+    62,
+    170,
+    202
+   ]
+  },
+  "kitchenFridge_ne": {
+   "bbox256": [
+    95,
+    66,
+    158,
+    200
+   ]
+  },
+  "kitchenFridge_nw": {
+   "bbox256": [
+    98,
+    66,
+    161,
+    200
+   ]
+  },
+  "kitchenFridge_se": {
+   "bbox256": [
+    95,
+    65,
+    158,
+    198
+   ]
+  },
+  "kitchenFridge_sw": {
+   "bbox256": [
+    98,
+    65,
+    161,
+    198
+   ]
+  },
+  "kitchenMicrowave_ne": {
+   "bbox256": [
+    106,
+    155,
+    151,
+    195
+   ]
+  },
+  "kitchenMicrowave_nw": {
+   "bbox256": [
+    106,
+    154,
+    150,
+    195
+   ]
+  },
+  "kitchenMicrowave_se": {
+   "bbox256": [
+    106,
+    155,
+    150,
+    196
+   ]
+  },
+  "kitchenMicrowave_sw": {
+   "bbox256": [
+    105,
+    155,
+    150,
+    195
+   ]
+  },
+  "kitchenSink_ne": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenSink_nw": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenSink_se": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenSink_sw": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenStoveElectric_ne": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenStoveElectric_nw": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenStoveElectric_se": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenStoveElectric_sw": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenStove_ne": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenStove_nw": {
+   "bbox256": [
+    88,
+    119,
+    168,
+    203
+   ]
+  },
+  "kitchenStove_se": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "kitchenStove_sw": {
+   "bbox256": [
+    88,
+    116,
+    168,
+    202
+   ]
+  },
+  "lampWall_ne": {
+   "bbox256": [
+    111,
+    170,
+    139,
+    192
+   ]
+  },
+  "lampWall_nw": {
+   "bbox256": [
+    118,
+    170,
+    145,
+    192
+   ]
+  },
+  "lampWall_se": {
+   "bbox256": [
+    111,
+    167,
+    138,
+    188
+   ]
+  },
+  "lampWall_sw": {
+   "bbox256": [
+    118,
+    167,
+    145,
+    188
+   ]
+  },
+  "paneling_ne": {
+   "bbox256": [
+    104,
+    107,
+    152,
+    196
+   ]
+  },
+  "paneling_nw": {
+   "bbox256": [
+    104,
+    107,
+    152,
+    196
+   ]
+  },
+  "paneling_se": {
+   "bbox256": [
+    104,
+    106,
+    152,
+    196
+   ]
+  },
+  "paneling_sw": {
+   "bbox256": [
+    104,
+    106,
+    152,
+    196
+   ]
+  },
+  "plantSmall1_ne": {
+   "bbox256": [
+    122,
+    169,
+    134,
+    188
+   ]
+  },
+  "plantSmall1_nw": {
+   "bbox256": [
+    122,
+    169,
+    135,
+    187
+   ]
+  },
+  "plantSmall1_se": {
+   "bbox256": [
+    122,
+    169,
+    135,
+    187
+   ]
+  },
+  "plantSmall1_sw": {
+   "bbox256": [
+    122,
+    169,
+    134,
+    188
+   ]
+  },
+  "pottedPlant_ne": {
+   "bbox256": [
+    115,
+    107,
+    141,
+    190
+   ]
+  },
+  "pottedPlant_nw": {
+   "bbox256": [
+    115,
+    106,
+    141,
+    190
+   ]
+  },
+  "pottedPlant_se": {
+   "bbox256": [
+    115,
+    106,
+    141,
+    190
+   ]
+  },
+  "pottedPlant_sw": {
+   "bbox256": [
+    115,
+    107,
+    141,
+    190
+   ]
+  },
+  "radio_ne": {
+   "bbox256": [
+    110,
+    152,
+    146,
+    193
+   ]
+  },
+  "radio_nw": {
+   "bbox256": [
+    110,
+    152,
+    146,
+    193
+   ]
+  },
+  "radio_se": {
+   "bbox256": [
+    110,
+    152,
+    146,
+    193
+   ]
+  },
+  "radio_sw": {
+   "bbox256": [
+    110,
+    152,
+    146,
+    193
+   ]
+  },
+  "rugDoormat_ne": {
+   "bbox256": [
+    100,
+    171,
+    156,
+    198
+   ]
+  },
+  "rugDoormat_nw": {
+   "bbox256": [
+    100,
+    171,
+    156,
+    198
+   ]
+  },
+  "rugDoormat_se": {
+   "bbox256": [
+    100,
+    171,
+    156,
+    198
+   ]
+  },
+  "rugDoormat_sw": {
+   "bbox256": [
+    100,
+    171,
+    156,
+    198
+   ]
+  },
+  "sideTable_ne": {
+   "bbox256": [
+    93,
+    126,
+    163,
+    200
+   ]
+  },
+  "sideTable_nw": {
+   "bbox256": [
+    93,
+    126,
+    163,
+    200
+   ]
+  },
+  "sideTable_se": {
+   "bbox256": [
+    93,
+    126,
+    163,
+    200
+   ]
+  },
+  "sideTable_sw": {
+   "bbox256": [
+    93,
+    126,
+    163,
+    200
+   ]
+  },
+  "speakerSmall_ne": {
+   "bbox256": [
+    115,
+    145,
+    141,
+    191
+   ]
+  },
+  "speakerSmall_nw": {
+   "bbox256": [
+    115,
+    145,
+    141,
+    191
+   ]
+  },
+  "speakerSmall_se": {
+   "bbox256": [
+    115,
+    145,
+    141,
+    191
+   ]
+  },
+  "speakerSmall_sw": {
+   "bbox256": [
+    115,
+    145,
+    141,
+    191
+   ]
+  },
+  "stoolBarSquare_ne": {
+   "bbox256": [
+    114,
+    133,
+    142,
+    191
+   ]
+  },
+  "stoolBarSquare_nw": {
+   "bbox256": [
+    114,
+    132,
+    142,
+    191
+   ]
+  },
+  "stoolBarSquare_se": {
+   "bbox256": [
+    114,
+    132,
+    142,
+    191
+   ]
+  },
+  "stoolBarSquare_sw": {
+   "bbox256": [
+    114,
+    133,
+    142,
+    191
+   ]
+  },
+  "stoolBar_ne": {
+   "bbox256": [
+    111,
+    129,
+    145,
+    191
+   ]
+  },
+  "stoolBar_nw": {
+   "bbox256": [
+    111,
+    129,
+    145,
+    191
+   ]
+  },
+  "stoolBar_se": {
+   "bbox256": [
+    111,
+    129,
+    145,
+    191
+   ]
+  },
+  "stoolBar_sw": {
+   "bbox256": [
+    111,
+    129,
+    145,
+    191
+   ]
+  },
+  "tableRound_ne": {
+   "bbox256": [
+    78,
+    121,
+    178,
+    194
+   ]
+  },
+  "tableRound_nw": {
+   "bbox256": [
+    78,
+    121,
+    178,
+    194
+   ]
+  },
+  "tableRound_se": {
+   "bbox256": [
+    78,
+    121,
+    178,
+    194
+   ]
+  },
+  "tableRound_sw": {
+   "bbox256": [
+    78,
+    121,
+    178,
+    194
+   ]
+  },
+  "table_ne": {
+   "bbox256": [
+    69,
+    121,
+    187,
+    212
+   ]
+  },
+  "table_nw": {
+   "bbox256": [
+    69,
+    122,
+    187,
+    211
+   ]
+  },
+  "table_se": {
+   "bbox256": [
+    69,
+    122,
+    187,
+    211
+   ]
+  },
+  "table_sw": {
+   "bbox256": [
+    69,
+    121,
+    187,
+    212
+   ]
+  },
+  "toaster_ne": {
+   "bbox256": [
+    115,
+    165,
+    141,
+    191
+   ]
+  },
+  "toaster_nw": {
+   "bbox256": [
+    115,
+    165,
+    141,
+    191
+   ]
+  },
+  "toaster_se": {
+   "bbox256": [
+    115,
+    165,
+    141,
+    191
+   ]
+  },
+  "toaster_sw": {
+   "bbox256": [
+    115,
+    165,
+    141,
+    191
+   ]
+  },
+  "trashcan_ne": {
+   "bbox256": [
+    113,
+    132,
+    143,
+    192
+   ]
+  },
+  "trashcan_nw": {
+   "bbox256": [
+    113,
+    132,
+    143,
+    192
+   ]
+  },
+  "trashcan_se": {
+   "bbox256": [
+    113,
+    132,
+    143,
+    192
+   ]
+  },
+  "trashcan_sw": {
+   "bbox256": [
+    113,
+    132,
+    143,
+    192
+   ]
+  },
+  "wallCorner_ne": {
+   "bbox256": [
+    78,
+    19,
+    178,
+    188
+   ]
+  },
+  "wallCorner_nw": {
+   "bbox256": [
+    87,
+    15,
+    133,
+    208
+   ]
+  },
+  "wallCorner_se": {
+   "bbox256": [
+    123,
+    15,
+    169,
+    208
+   ]
+  },
+  "wallCorner_sw": {
+   "bbox256": [
+    78,
+    35,
+    178,
+    204
+   ]
+  },
+  "wallDoorwayWide_ne": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallDoorwayWide_nw": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallDoorwayWide_se": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallDoorwayWide_sw": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallDoorway_ne": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallDoorway_nw": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallDoorway_se": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallDoorway_sw": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallWindow_ne": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallWindow_nw": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallWindow_se": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wallWindow_sw": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wall_ne": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wall_nw": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wall_se": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  },
+  "wall_sw": {
+   "bbox256": [
+    80,
+    16,
+    176,
+    207
+   ]
+  }
+ },
+ "food": {
+  "bag_ne": {
+   "bbox256": [
+    46,
+    0,
+    210,
+    201
+   ]
+  },
+  "bag_nw": {
+   "bbox256": [
+    46,
+    0,
+    210,
+    201
+   ]
+  },
+  "bag_se": {
+   "bbox256": [
+    46,
+    0,
+    210,
+    201
+   ]
+  },
+  "bag_sw": {
+   "bbox256": [
+    46,
+    0,
+    210,
+    201
+   ]
+  },
+  "bowl-broth_ne": {
+   "bbox256": [
+    22,
+    50,
+    228,
+    191
+   ]
+  },
+  "bowl-broth_nw": {
+   "bbox256": [
+    22,
+    31,
+    228,
+    193
+   ]
+  },
+  "bowl-broth_se": {
+   "bbox256": [
+    28,
+    50,
+    234,
+    191
+   ]
+  },
+  "bowl-broth_sw": {
+   "bbox256": [
+    28,
+    39,
+    234,
+    193
+   ]
+  },
+  "bowl-soup_ne": {
+   "bbox256": [
+    25,
+    51,
+    231,
+    192
+   ]
+  },
+  "bowl-soup_nw": {
+   "bbox256": [
+    25,
+    51,
+    231,
+    192
+   ]
+  },
+  "bowl-soup_se": {
+   "bbox256": [
+    25,
+    51,
+    231,
+    192
+   ]
+  },
+  "bowl-soup_sw": {
+   "bbox256": [
+    25,
+    51,
+    231,
+    192
+   ]
+  },
+  "chopstick_ne": {
+   "bbox256": [
+    67,
+    136,
+    188,
+    195
+   ]
+  },
+  "chopstick_nw": {
+   "bbox256": [
+    68,
+    135,
+    189,
+    195
+   ]
+  },
+  "chopstick_se": {
+   "bbox256": [
+    67,
+    133,
+    188,
+    192
+   ]
+  },
+  "chopstick_sw": {
+   "bbox256": [
+    68,
+    133,
+    189,
+    192
+   ]
+  },
+  "corn-dog_ne": {
+   "bbox256": [
+    47,
+    113,
+    217,
+    200
+   ]
+  },
+  "corn-dog_nw": {
+   "bbox256": [
+    44,
+    103,
+    217,
+    190
+   ]
+  },
+  "corn-dog_se": {
+   "bbox256": [
+    40,
+    114,
+    212,
+    200
+   ]
+  },
+  "corn-dog_sw": {
+   "bbox256": [
+    40,
+    103,
+    209,
+    191
+   ]
+  },
+  "cup-coffee_ne": {
+   "bbox256": [
+    87,
+    99,
+    177,
+    180
+   ]
+  },
+  "cup-coffee_nw": {
+   "bbox256": [
+    79,
+    99,
+    169,
+    180
+   ]
+  },
+  "cup-coffee_se": {
+   "bbox256": [
+    87,
+    104,
+    177,
+    184
+   ]
+  },
+  "cup-coffee_sw": {
+   "bbox256": [
+    79,
+    104,
+    169,
+    184
+   ]
+  },
+  "dim-sum_ne": {
+   "bbox256": [
+    95,
+    121,
+    161,
+    180
+   ]
+  },
+  "dim-sum_nw": {
+   "bbox256": [
+    95,
+    121,
+    161,
+    180
+   ]
+  },
+  "dim-sum_se": {
+   "bbox256": [
+    95,
+    121,
+    161,
+    180
+   ]
+  },
+  "dim-sum_sw": {
+   "bbox256": [
+    95,
+    121,
+    161,
+    180
+   ]
+  },
+  "fries_ne": {
+   "bbox256": [
+    76,
+    31,
+    180,
+    185
+   ]
+  },
+  "fries_nw": {
+   "bbox256": [
+    80,
+    33,
+    177,
+    184
+   ]
+  },
+  "fries_se": {
+   "bbox256": [
+    79,
+    27,
+    176,
+    185
+   ]
+  },
+  "fries_sw": {
+   "bbox256": [
+    76,
+    29,
+    180,
+    184
+   ]
+  },
+  "frying-pan_ne": {
+   "bbox256": [
+    0,
+    56,
+    256,
+    209
+   ]
+  },
+  "frying-pan_nw": {
+   "bbox256": [
+    0,
+    56,
+    256,
+    209
+   ]
+  },
+  "frying-pan_se": {
+   "bbox256": [
+    0,
+    67,
+    256,
+    226
+   ]
+  },
+  "frying-pan_sw": {
+   "bbox256": [
+    0,
+    67,
+    256,
+    226
+   ]
+  },
+  "pan-stew_ne": {
+   "bbox256": [
+    9,
+    56,
+    247,
+    203
+   ]
+  },
+  "pan-stew_nw": {
+   "bbox256": [
+    9,
+    56,
+    247,
+    203
+   ]
+  },
+  "pan-stew_se": {
+   "bbox256": [
+    9,
+    56,
+    247,
+    203
+   ]
+  },
+  "pan-stew_sw": {
+   "bbox256": [
+    9,
+    56,
+    247,
+    203
+   ]
+  },
+  "plate_ne": {
+   "bbox256": [
+    0,
+    67,
+    256,
+    222
+   ]
+  },
+  "plate_nw": {
+   "bbox256": [
+    0,
+    67,
+    256,
+    222
+   ]
+  },
+  "plate_se": {
+   "bbox256": [
+    0,
+    67,
+    256,
+    222
+   ]
+  },
+  "plate_sw": {
+   "bbox256": [
+    0,
+    67,
+    256,
+    222
+   ]
+  },
+  "pot-stew_ne": {
+   "bbox256": [
+    4,
+    0,
+    252,
+    211
+   ]
+  },
+  "pot-stew_nw": {
+   "bbox256": [
+    4,
+    0,
+    252,
+    211
+   ]
+  },
+  "pot-stew_se": {
+   "bbox256": [
+    4,
+    0,
+    252,
+    211
+   ]
+  },
+  "pot-stew_sw": {
+   "bbox256": [
+    4,
+    0,
+    252,
+    211
+   ]
+  },
+  "pumpkin-basic_ne": {
+   "bbox256": [
+    53,
+    66,
+    203,
+    191
+   ]
+  },
+  "pumpkin-basic_nw": {
+   "bbox256": [
+    53,
+    66,
+    203,
+    191
+   ]
+  },
+  "pumpkin-basic_se": {
+   "bbox256": [
+    53,
+    66,
+    203,
+    191
+   ]
+  },
+  "pumpkin-basic_sw": {
+   "bbox256": [
+    53,
+    66,
+    203,
+    191
+   ]
+  },
+  "pumpkin_ne": {
+   "bbox256": [
+    53,
+    76,
+    203,
+    198
+   ]
+  },
+  "pumpkin_nw": {
+   "bbox256": [
+    53,
+    76,
+    203,
+    198
+   ]
+  },
+  "pumpkin_se": {
+   "bbox256": [
+    53,
+    76,
+    203,
+    198
+   ]
+  },
+  "pumpkin_sw": {
+   "bbox256": [
+    53,
+    76,
+    203,
+    198
+   ]
+  },
+  "rice-ball_ne": {
+   "bbox256": [
+    106,
+    121,
+    150,
+    175
+   ]
+  },
+  "rice-ball_nw": {
+   "bbox256": [
+    106,
+    121,
+    150,
+    174
+   ]
+  },
+  "rice-ball_se": {
+   "bbox256": [
+    106,
+    121,
+    150,
+    174
+   ]
+  },
+  "rice-ball_sw": {
+   "bbox256": [
+    106,
+    121,
+    150,
+    175
+   ]
+  },
+  "sausage_ne": {
+   "bbox256": [
+    71,
+    111,
+    185,
+    185
+   ]
+  },
+  "sausage_nw": {
+   "bbox256": [
+    71,
+    111,
+    185,
+    185
+   ]
+  },
+  "sausage_se": {
+   "bbox256": [
+    71,
+    111,
+    185,
+    185
+   ]
+  },
+  "sausage_sw": {
+   "bbox256": [
+    71,
+    111,
+    185,
+    185
+   ]
+  },
+  "skewer_ne": {
+   "bbox256": [
+    48,
+    113,
+    208,
+    196
+   ]
+  },
+  "skewer_nw": {
+   "bbox256": [
+    45,
+    108,
+    208,
+    190
+   ]
+  },
+  "skewer_se": {
+   "bbox256": [
+    48,
+    114,
+    211,
+    196
+   ]
+  },
+  "skewer_sw": {
+   "bbox256": [
+    48,
+    108,
+    208,
+    191
+   ]
+  },
+  "soda-can_ne": {
+   "bbox256": [
+    87,
+    43,
+    169,
+    182
+   ]
+  },
+  "soda-can_nw": {
+   "bbox256": [
+    87,
+    43,
+    169,
+    182
+   ]
+  },
+  "soda-can_se": {
+   "bbox256": [
+    87,
+    43,
+    169,
+    182
+   ]
+  },
+  "soda-can_sw": {
+   "bbox256": [
+    87,
+    43,
+    169,
+    182
+   ]
+  },
+  "styrofoam_ne": {
+   "bbox256": [
+    0,
+    0,
+    256,
+    201
+   ]
+  },
+  "styrofoam_nw": {
+   "bbox256": [
+    0,
+    0,
+    256,
+    256
+   ]
+  },
+  "styrofoam_se": {
+   "bbox256": [
+    0,
+    0,
+    256,
+    201
+   ]
+  },
+  "styrofoam_sw": {
+   "bbox256": [
+    0,
+    0,
+    256,
+    256
+   ]
+  }
+ }
+}

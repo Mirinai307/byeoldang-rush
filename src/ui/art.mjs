@@ -66,56 +66,109 @@ export function crackArt() {
   return svg('crack', '0 0 64 64', '<path d="M31 0l-5 13 8 9-6 14 9 11-4 17" fill="none" stroke="#ff3b2f" stroke-width="2.2" stroke-linejoin="round"/><path d="M26 13l-10 6M34 22l12 3M28 36l-12 8M37 47l9 6" fill="none" stroke="#ff3b2f" stroke-width="1.5" stroke-linecap="round"/>');
 }
 
-/* ---------------- people ---------------- */
+/* ---------------- people (quarter view) ----------------
+ * Two drawings per character: FRONT 3/4 (facing down-right, `se`) and BACK 3/4 (facing up-right, `ne`).
+ * The left-facing ones (`sw`, `nw`) are the same drawings mirrored by CSS (data-face on the wrapper, see styles.css).
+ * Feet stand on the iso floor diamond: the shadow is an ellipse flattened 2:1. */
+export const FACES = ['se', 'sw', 'ne', 'nw'];
+/** True for the drawings that show the front (south) of the body. Unknown values count as front. */
+export const isFront = (face) => !String(face || '').startsWith('n');
+
 const SKIN = ['#f5cba0', '#e8b184', '#fadcb8', '#d99f78'];
 const SHIRT = ['#3d7ea6', '#c0504d', '#6a9a4b', '#8a5ca8', '#e0a030'];
 const HAIR = ['#2a1a12', '#4a2c1a', '#111111', '#6b4a2a'];
 
-function personInner(seed, tourist) {
+function personInner(seed, tourist, front) {
   const s = SKIN[seed % SKIN.length], sh = SHIRT[(seed * 3 + 1) % SHIRT.length], h = HAIR[(seed * 5 + 2) % HAIR.length];
-  return `<ellipse cx="16" cy="42" rx="9" ry="2" fill="#000" opacity=".2"/>
-    <rect x="10" y="30" width="5" height="12" rx="2" fill="#3b3b4f"/><rect x="17" y="30" width="5" height="12" rx="2" fill="#3b3b4f"/>
+  const shadow = '<ellipse cx="16" cy="40" rx="10" ry="4.5" fill="#000" opacity=".2"/>';
+  if (front) {
+    return `${shadow}
+    <rect x="11" y="29" width="5" height="12" rx="2" fill="#2e2e42"/><rect x="17" y="30" width="5.4" height="12" rx="2" fill="#3b3b4f"/>
+    <ellipse cx="14" cy="41" rx="3.4" ry="1.6" fill="#1d1a24"/><ellipse cx="20.5" cy="42" rx="3.8" ry="1.7" fill="#1d1a24"/>
     ${tourist ? '<rect x="3" y="18" width="7" height="14" rx="3" fill="#e08a00"/>' : ''}
-    <path d="M7 32V22a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v10z" fill="${sh}"/>
-    <circle cx="16" cy="9" r="7" fill="${s}"/>
+    <path d="M9 32V23a6 6 0 0 1 6-7h6a5 5 0 0 1 5 6v10z" fill="${sh}"/>
+    <path d="M9 32V23a6 6 0 0 1 3-5.2V32z" fill="#000" opacity=".16"/>
+    <path d="M19 18v14" stroke="#000" stroke-width="1" opacity=".18"/>
+    <path d="M22 20q6 3 5.4 10.5" fill="none" stroke="${sh}" stroke-width="5.2" stroke-linecap="round"/><circle cx="27.4" cy="31.5" r="2.2" fill="${s}"/>
+    <circle cx="16.5" cy="9" r="7" fill="${s}"/><ellipse cx="10.4" cy="10" rx="1.3" ry="2" fill="${s}"/><path d="M23 10.6q2.4 1 .2 2.6" fill="${s}" stroke="#c98f66" stroke-width=".7"/>
     ${tourist
-    ? '<path d="M8 8a8 7 0 0 1 16 0z" fill="#d93a2a"/><rect x="19" y="6.5" width="9" height="2.6" rx="1.2" fill="#a82a1c"/>'
-    : `<path d="M9 8a7 7 0 0 1 14 0c-3-3-11-3-14 0z" fill="${h}"/>`}
-    <circle cx="13.5" cy="10.5" r="1" fill="#3a1d12"/><circle cx="18.5" cy="10.5" r="1" fill="#3a1d12"/>`;
+    ? '<path d="M8.5 8.5a8 7 0 0 1 16 0z" fill="#d93a2a" transform="rotate(-6 16 8)"/><path d="M19 6.6l11 1.6-.6 2.4-10.6-1.2z" fill="#a82a1c"/>'
+    : `<path d="M9.5 9a7 7 0 0 1 14 0c-3-3-9-3.2-12 .6z" fill="${h}"/><path d="M9.5 8v6q-1.4-3 0-6z" fill="${h}"/>`}
+    <ellipse cx="18.4" cy="10.6" rx=".7" ry="1.1" fill="#3a1d12"/><ellipse cx="22.2" cy="10.6" rx="1.1" ry="1.4" fill="#3a1d12"/>`;
+  }
+  return `${shadow}
+    <rect x="10" y="30" width="5.4" height="12" rx="2" fill="#2e2e42"/><rect x="16.5" y="29" width="5" height="12" rx="2" fill="#3b3b4f"/>
+    <ellipse cx="12.7" cy="41.6" rx="3.4" ry="1.6" fill="#1d1a24"/><ellipse cx="19" cy="40.8" rx="3.4" ry="1.6" fill="#1d1a24"/>
+    <path d="M8 32V22a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v10z" fill="${sh}"/>
+    <path d="M12 17.5q4 2.4 8 0" fill="none" stroke="#000" stroke-width="1.2" opacity=".2"/>
+    <rect x="3.6" y="19" width="5" height="12" rx="2.5" fill="${sh}"/><circle cx="6.1" cy="31.5" r="2.2" fill="${s}"/>
+    ${tourist ? '<rect x="9" y="18" width="13" height="14" rx="3.5" fill="#e08a00"/><path d="M9.5 21h12" stroke="#a85f00" stroke-width="1.4"/>' : ''}
+    <circle cx="16" cy="9" r="7" fill="${s}"/><ellipse cx="22.4" cy="10.6" rx="1.3" ry="1.8" fill="${s}"/>
+    ${tourist
+    ? '<path d="M8.5 9.5a7.5 7.5 0 0 1 15 0z" fill="#d93a2a"/><path d="M8.5 9.5q7.5 4 15 0v-2q-7.5 3-15 0z" fill="#b82e20"/><rect x="19" y="3.5" width="9" height="2.6" rx="1.2" fill="#a82a1c" transform="rotate(-18 19 5)"/>'
+    : `<path d="M9 9.4a7 7 0 0 1 14 0v2q-1 4-7 4.4T9 11.4z" fill="${h}"/>`}`;
 }
 
-export function personArt(seed = 0, tourist = false) {
-  return svg(`person${tourist ? ' tour' : ''}`, '0 0 32 44', personInner(Math.abs(seed | 0), tourist));
+export function personArt(seed = 0, tourist = false, face = 'se') {
+  return svg(`person${tourist ? ' tour' : ''} ${isFront(face) ? 'front' : 'back'}`, '0 0 32 44', personInner(Math.abs(seed | 0), tourist, isFront(face)));
 }
 
 /** Cook sprite: chef hat, white jacket, apron. `variant` 0 = red apron, 1 = green apron. */
-export function cookArt(variant = 0) {
+export function cookArt(variant = 0, face = 'se') {
   const apron = variant ? '#2f7d3a' : '#c8321e';
-  return svg('cooksvg', '0 0 48 72', `<ellipse cx="24" cy="68" rx="14" ry="3" fill="#000" opacity=".25"/>
-    <rect x="15" y="52" width="8" height="14" rx="3" fill="#2f2a3a"/><rect x="25" y="52" width="8" height="14" rx="3" fill="#2f2a3a"/>
-    <rect x="13" y="64" width="11" height="4" rx="2" fill="#1d1a24"/><rect x="24" y="64" width="11" height="4" rx="2" fill="#1d1a24"/>
+  const front = isFront(face);
+  const legs = `<ellipse cx="24" cy="66" rx="14" ry="6" fill="#000" opacity=".25"/>
+    <rect x="15" y="52" width="8" height="13" rx="3" fill="#2f2a3a"/><rect x="25" y="52" width="8.5" height="14" rx="3" fill="#3a3448"/>
+    <rect x="13" y="63" width="11" height="4" rx="2" fill="#1d1a24"/><rect x="25" y="64" width="12" height="4" rx="2" fill="#1d1a24"/>`;
+  const hat = (dx) => `<circle cx="${16 + dx}" cy="9" r="6" fill="#fff"/><circle cx="${24 + dx}" cy="6" r="7.5" fill="#fff"/><circle cx="${32 + dx}" cy="9" r="6" fill="#fff"/>
+    <rect x="${13 + dx}" y="12" width="22" height="7" rx="2" fill="#f1ece4"/>`;
+  if (front) {
+    return svg('cooksvg front', '0 0 48 72', `${legs}
+    <path d="M7 36q-4 10-1 19" fill="none" stroke="#e6e6e6" stroke-width="6" stroke-linecap="round"/><circle cx="6.5" cy="56" r="3" fill="#e8c29a"/>
+    <path d="M13 56V37a8 8 0 0 1 8-9h9a10 10 0 0 1 10 9v19z" fill="#ffffff"/>
+    <path d="M13 56V37a8 8 0 0 1 4-7v26z" fill="#000" opacity=".1"/>
+    <path d="M31 30v25" stroke="#000" stroke-width="1" opacity=".18"/><circle cx="29.2" cy="34" r="1" fill="#bbb"/><circle cx="29.2" cy="39" r="1" fill="#bbb"/>
+    <path d="M22 56V40h18v16z" fill="${apron}"/><rect x="27" y="46" width="9" height="6" rx="1.5" fill="#000" opacity=".15"/>
+    <path d="M38 35q9 3 6.6 17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M38 35q9 3 6.6 17" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" opacity=".06"/><circle cx="44.4" cy="53" r="3.2" fill="#f6cfa6"/>
+    <circle cx="27" cy="22" r="10" fill="#f6cfa6"/><ellipse cx="17.2" cy="23.4" rx="1.8" ry="2.6" fill="#eab98f"/>
+    <path d="M36.2 23.6q3.2 1.6 .4 4" fill="#f6cfa6" stroke="#d9a67e" stroke-width="1"/>
+    ${hat(3)}
+    <rect x="16" y="12" width="22" height="3" rx="1.5" fill="#d9d2c6" transform="rotate(-6 27 13)"/>
+    <ellipse cx="29.4" cy="22.6" rx="1" ry="1.5" fill="#3a1d12"/><ellipse cx="34.2" cy="22.8" rx="1.5" ry="1.9" fill="#3a1d12"/>
+    <path d="M31 28q2.6 2 5 -.4" fill="none" stroke="#8f1f10" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="29" cy="26.2" r="1.6" fill="#f09a8a" opacity=".6"/>`);
+  }
+  return svg('cooksvg back', '0 0 48 72', `${legs}
+    <path d="M7 36q-4 10-1 19" fill="none" stroke="#e6e6e6" stroke-width="6" stroke-linecap="round"/><circle cx="6.5" cy="56" r="3" fill="#e8c29a"/>
     <path d="M10 56V36a9 9 0 0 1 9-9h10a9 9 0 0 1 9 9v20z" fill="#ffffff"/>
-    <path d="M10 36q-5 10-2 19M38 36q5 10 2 19" fill="none" stroke="#f4f4f4" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="8" cy="56" r="3.2" fill="#f6cfa6"/><circle cx="40" cy="56" r="3.2" fill="#f6cfa6"/>
-    <path d="M15 56V38h18v18z" fill="${apron}"/><rect x="19" y="46" width="10" height="6" rx="1.5" fill="#000" opacity=".15"/>
-    <circle cx="24" cy="22" r="10" fill="#f6cfa6"/>
-    <circle cx="16" cy="9" r="6" fill="#fff"/><circle cx="24" cy="6" r="7.5" fill="#fff"/><circle cx="32" cy="9" r="6" fill="#fff"/>
-    <rect x="13" y="12" width="22" height="7" rx="2" fill="#f1ece4"/>
-    <circle cx="20.5" cy="23" r="1.4" fill="#3a1d12"/><circle cx="27.5" cy="23" r="1.4" fill="#3a1d12"/>
-    <path d="M21 27q3 2.4 6 0" fill="none" stroke="#8f1f10" stroke-width="1.4" stroke-linecap="round"/>
-    <circle cx="17.5" cy="26" r="1.8" fill="#f09a8a" opacity=".6"/><circle cx="30.5" cy="26" r="1.8" fill="#f09a8a" opacity=".6"/>`);
+    <path d="M10 47h28" stroke="${apron}" stroke-width="3"/><path d="M24 47l-4 8M24 47l4 8" stroke="${apron}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M27 29v17" stroke="#000" stroke-width="1" opacity=".12"/>
+    <path d="M38 35q8 0 8 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="49" r="3.2" fill="#f6cfa6"/>
+    <circle cx="24" cy="22" r="10" fill="#f6cfa6"/><ellipse cx="33.4" cy="23" rx="1.6" ry="2.4" fill="#f6cfa6"/>
+    <path d="M14 20a10 10 0 0 1 20 0v3q-10 7-20 0z" fill="#4a2c1a"/>
+    ${hat(0)}
+    <rect x="13" y="14" width="22" height="3" rx="1.5" fill="#d9d2c6" transform="rotate(-6 24 15)"/>`);
 }
 
-/** Delivery rider on a scooter. */
-export function riderArt() {
-  return svg('ridersvg', '0 0 64 48', `<ellipse cx="32" cy="45" rx="26" ry="2.6" fill="#000" opacity=".25"/>
-    <circle cx="14" cy="38" r="7" fill="#2c2f36"/><circle cx="14" cy="38" r="3" fill="#9aa3ad"/>
-    <circle cx="50" cy="38" r="7" fill="#2c2f36"/><circle cx="50" cy="38" r="3" fill="#9aa3ad"/>
-    <path d="M14 38h14l6-12h8l4 12" fill="none" stroke="#d8321e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="2" y="14" width="18" height="16" rx="3" fill="#f0a81c"/><rect x="2" y="14" width="18" height="4" rx="2" fill="#d68a1e"/>
-    <rect x="30" y="14" width="10" height="14" rx="4" fill="#2f7d3a"/>
-    <circle cx="36" cy="8" r="6" fill="#f5cba0"/><path d="M29 8a7 6 0 0 1 14 0z" fill="#2f7d3a"/>
-    <path d="M40 22l8 4" stroke="#2f7d3a" stroke-width="4" stroke-linecap="round"/>`);
+/** Delivery rider on a scooter. Front 3/4: the rider's side and the box behind. Back 3/4: seen from behind, the box rides in front of the rider. */
+export function riderArt(face = 'se') {
+  const front = isFront(face);
+  const base = `<ellipse cx="32" cy="42" rx="27" ry="5" fill="#000" opacity=".25"/>
+    <circle cx="14" cy="37" r="7" fill="#2c2f36"/><circle cx="14" cy="37" r="3" fill="#9aa3ad"/>
+    <circle cx="50" cy="37" r="7" fill="#2c2f36"/><circle cx="50" cy="37" r="3" fill="#9aa3ad"/>
+    <path d="M14 37h14l6-12h8l4 12" fill="none" stroke="#d8321e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (front) {
+    return svg('ridersvg front', '0 0 64 48', `${base}
+    <rect x="2" y="13" width="18" height="16" rx="3" fill="#f0a81c"/><rect x="2" y="13" width="18" height="4" rx="2" fill="#d68a1e"/>
+    <rect x="30" y="13" width="10" height="14" rx="4" fill="#2f7d3a"/>
+    <circle cx="37" cy="7" r="6" fill="#f5cba0"/><path d="M30 7a7 6 0 0 1 14 0z" fill="#2f7d3a"/><circle cx="41" cy="8.6" r="1" fill="#3a1d12"/>
+    <path d="M40 21l8 4" stroke="#2f7d3a" stroke-width="4" stroke-linecap="round"/>`);
+  }
+  return svg('ridersvg back', '0 0 64 48', `${base}
+    <rect x="30" y="13" width="10" height="14" rx="4" fill="#2f7d3a"/>
+    <circle cx="35" cy="7" r="6" fill="#2f7d3a"/><path d="M29 8a6 6 0 0 0 12 0z" fill="#256a30"/>
+    <path d="M40 21l8-3" stroke="#2f7d3a" stroke-width="4" stroke-linecap="round"/>
+    <rect x="4" y="12" width="22" height="18" rx="3" fill="#f0a81c"/><rect x="4" y="12" width="22" height="4" rx="2" fill="#d68a1e"/><path d="M15 16v14" stroke="#d68a1e" stroke-width="1.4"/>`);
 }
 
 /** Ghost customer: gwisin in a white hanbok with long black hair. Near-white opaque body with a cyan outline;
@@ -188,8 +241,8 @@ export function titleArt() {
   </g>`;
   const glow = 'filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px rgba(127, 243, 255, .85))';
   const ghosts = `<g transform="translate(548 152) scale(2.6)" opacity=".96" style="${glow}">${ghostInner(0)}</g>
-    <g transform="translate(686 196) scale(2)" opacity=".92" style="${glow}">${ghostInner(1)}</g>
-    <g transform="translate(414 176) scale(2.1)" opacity=".92" style="${glow}">${ghostInner(2)}</g>`;
+    <g transform="translate(440 196) scale(2)" opacity=".92" style="${glow}">${ghostInner(1)}</g>
+    <g transform="translate(490 36) scale(2)" opacity=".92" style="${glow}">${ghostInner(2)}</g>`;
   const talis = [[470, 232], [518, 236], [388, 276]].map(([x, y]) => `<g transform="translate(${x} ${y})"><rect width="14" height="30" fill="#d8321e" stroke="#ffd166" stroke-width="1.4"/><text x="7" y="21" text-anchor="middle" font-size="14" font-weight="900" fill="#fff0b0">符</text></g>`).join('');
   const stars = STARS.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.4 : 2}" fill="#fff" opacity=".85"/>`).join('');
   return svg('keyart', '0 0 800 400', `<defs>

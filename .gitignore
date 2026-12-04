@@ -17,3 +17,19 @@ docs/HANDOFF.draft.md
 docs/kiroween-checklist.md
 docs/plan-v2-draft.md
 docs/field-calibration.md
+docs/HANDOFF*.md
+docs/ui-refs/
+docs/qa-shots/
+docs/kiro-*.txt
+.kiro-runs/
+.agyrun/
+TASK-*.md
+RESULT.md
+# unused third-party packs (kept locally, not redistributed)
+assets/tiles/
+assets/cats/
+assets/ghosts/
+assets/halloween/
+assets/licenses/kipperfalcon-README.txt
+assets/licenses/luizmelo-pet-cats-License.txt
+assets/licenses/rad-potato-Information.txt

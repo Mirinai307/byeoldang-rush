@@ -1,7 +1,8 @@
 // UI controller: state, events, game loop, persistence, demo mode. Rules live in src/game.
-import { renderApp, makeCtx } from './ui/views.mjs';
+import { renderApp, makeCtx, STAGE_SIZE } from './ui/views.mjs';
+import { resolveTap } from './ui/taps.mjs';
 import { patch } from './ui/patch.mjs';
-import { sfx } from './ui/audio.mjs';
+import { sfx, setMusic } from './ui/audio.mjs';
 import { loadSave, writeSave, clearSave } from './ui/store.mjs';
 import {
   newCampaign, openShop, proceed, assignOrder, answerCall, explainOrder, buy, setReserve, hire, moveStation, setLayout, applyResult, markGuide,
@@ -14,6 +15,7 @@ import { stageById, MENU, LAYOUTS, MS_PER_TICK } from './game/data.mjs';
 import { suggestLayout } from './game/grid.mjs';
 import { buildPlan } from './game/plan.mjs';
 import { t as tr } from './i18n.mjs';
+import { preloadFiles } from './ui/scene.mjs';
 
 const root = document.getElementById('app');
 const saved = loadSave();
@@ -26,9 +28,10 @@ const app = {
   campaign: saved?.campaign || newCampaign(), policy: saved?.policy || structuredClone(DEFAULT_POLICY),
   run: null, speed: 1, paused: false, modal: null, selStaff: 0, layoutSel: null, toasts: [], shadow: null,
   policyText: null, policyErrors: [], demo: null, tipsOff: false, confirmReset: false, panels: {}, hit: false, flash: false,
+  sel: null, pop: null, coins: [], orient: 'land',
 };
 
-let dirty = true, focusNext = true, feedIdx = 0, acc = 0, last = performance.now(), hitUntil = 0, flashUntil = 0, ghostSeen = 0, lastWail = 0;
+let dirty = true, focusNext = true, shownScreen = '', feedIdx = 0, acc = 0, last = performance.now(), hitUntil = 0, flashUntil = 0, ghostSeen = 0, lastWail = 0, coinId = 0;
 const T = (k, p) => tr(app.lang, k, p);
 const persist = () => { if (!app.demo) writeSave(app); };
 const toast = (text, kind = 'info', ms = 2400) => { app.toasts.push({ text, kind, until: performance.now() + ms }); app.toasts = app.toasts.slice(-2); dirty = true; };
@@ -40,13 +43,14 @@ function render() {
     ? { act: active.dataset.act, id: active.dataset.id, v: active.dataset.v, x: active.dataset.x, y: active.dataset.y, path: active.dataset.path, tag: active.tagName, idAttr: active.id }
     : null;
   patch(root, renderApp(app));
+  if (shownScreen !== app.screen) { shownScreen = app.screen; for (const b of root.querySelectorAll('.cardbody')) b.scrollTop = 0; }
   document.documentElement.lang = app.lang;
   document.title = tr(app.lang, 'title.name');
   document.body.classList.toggle('reduce', app.reduce);
   if (focusNext) {
     focusNext = false;
-    const el = root.querySelector('#focus-first') || root.querySelector('main');
-    if (el) el.focus({ preventScroll: false });
+    const el = root.querySelector('#pop-first') || root.querySelector('#focus-first') || root.querySelector('main');
+    if (el) el.focus({ preventScroll: true });
   } else if (sig && (document.activeElement === document.body || !root.contains(document.activeElement))) {
     let sel = null;
     if (sig.idAttr) sel = `#${sig.idAttr}`;
@@ -59,15 +63,38 @@ function render() {
     if (st && st !== document.activeElement) st.focus({ preventScroll: true });
   }
   dirty = false;
+  const mode = !app.sound ? 'off' : app.screen === 'play' && app.run && app.run.shift === 'night' ? 'night' : 'day';
+  setMusic(mode);
 }
 
-function go(screen) { app.screen = screen; app.modal = null; focusNext = true; dirty = true; window.scrollTo(0, 0); }
+function go(screen) { app.screen = screen; app.modal = null; app.pop = null; app.sel = null; app.toasts = []; app.coins = []; app.say = ''; focusNext = true; dirty = true; window.scrollTo(0, 0); }
+
+/** Scroll a card's own body (never the page or the stage) so `sel` is in view. */
+function scrollCardTo(sel) {
+  const el = root.querySelector(sel);
+  const box = el && el.closest('.cardbody');
+  if (!box) return;
+  const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+  box.scrollTop += top - 40;
+}
+
+/* ---------- stage scaling: one fixed logical canvas, letterboxed to fit the viewport ---------- */
+function fit() {
+  const w = window.innerWidth || 880, h = window.innerHeight || 540;
+  const orient = w >= h ? 'land' : 'port';
+  const [W, H] = STAGE_SIZE[orient];
+  document.documentElement.style.setProperty('--k', String(Math.min(w / W, h / H)));
+  if (app.orient !== orient) { app.orient = orient; dirty = true; }
+}
+window.addEventListener('resize', () => { fit(); if (dirty) render(); });
+window.visualViewport?.addEventListener('resize', () => { fit(); if (dirty) render(); });
 
 /* ---------- game flow ---------- */
 function startStage(id, { autopilot = false } = {}) {
   const stage = stageById(id);
   app.run = beginStage(app.campaign, id, autopilot ? app.policy : null);
   for (const g of stage.guide) markGuide(app.campaign, g);
+  for (const f of preloadFiles(stage)) { const im = new Image(); im.src = f; } // only the strips this stage uses
   app.shadow = null; app.layoutSel = null; app.paused = false; app.speed = app.demo ? 8 : 1; feedIdx = 0; acc = 0; ghostSeen = 0;
   persist();
   go('market');
@@ -102,18 +129,38 @@ function processFeed() {
     const map = { served: ['served', 'good', 'served'], saved: ['saved', 'ghost', 'saved'], cursed: ['cursed', 'bad', 'cursed'], left: ['left', 'bad', 'bad'], late: ['late', 'bad', 'bad'], missed: ['missed', 'bad', 'bad'], soldout: ['soldout', 'bad', 'bad'], ring: ['ring', 'info', 'ring'], night: ['night', 'ghost', 'stinger'], open: ['open', 'info', 'open'], sunset: [null, 'info', 'sunset'] };
     const m = map[f.key];
     if (f.key === 'cursed') { app.hit = true; hitUntil = performance.now() + 600; }
+    if (f.key === 'served' && p.rev) coinPop('+' + p.rev);
+    if (f.key === 'saved') coinPop('+👻');
     if (!m) continue;
-    if (m[0]) toast(T('toast.' + m[0], p), m[1]);
+    if (f.key === 'night') {
+      // one compact banner instead of a big card plus a toast; it is announced through the toasts live region and goes away after 2.5 s
+      const st = stageById(run.stageId);
+      app.toasts = app.toasts.filter((x) => x.kind !== 'night');
+      toast('👻 ' + T('night.banner', { n: st.night.count, max: st.night.curseLimit }), 'night', 2500);
+    } else if (f.key === 'served') { app.say = T('toast.served', p); dirty = true; } // coin pop at the pack counter + screen-reader line, no text toast over the board
+    else if (f.key === 'saved') { app.toasts = app.toasts.filter((x) => x.kind !== 'ghost'); toast(T('toast.saved', p), m[1]); } // one "Soul saved" slot, newest replaces the previous
+    else if (m[0]) toast(T('toast.' + m[0], p), m[1]);
     sfx(m[2], app.sound);
   }
 }
 
 /* ---------- actions ---------- */
+function coinPop(text) { app.coins = [...app.coins, { id: ++coinId, text, until: performance.now() + 750 }].slice(-2); dirty = true; }
+
+/** A tap on a scene object: resolve it to an existing action (assign / answer), a selection or a popup. */
+function applyTap(kind, id) {
+  const r = resolveTap(app, kind, id);
+  if (r.type === 'act') { actions[r.act]({ id: String(r.id), v: String(r.v) }); app.sel = null; }
+  else if (r.type === 'select') { app.sel = r.sel; if (r.selStaff != null) app.selStaff = r.selStaff; sfx('click', app.sound); }
+  else if (r.type === 'pop') { app.pop = { type: r.pop }; focusNext = true; }
+  dirty = true;
+}
+
 function quickAssign() {
   const run = app.run;
   if (!run || app.screen !== 'play') return;
   const o = run.orders.filter((x) => x.state === 'new').sort((a, b) => orderDeadline(run, a) - orderDeadline(run, b) || a.id - b.id)[0];
-  if (o) { assignOrder(run, o.id, app.selStaff); sfx('click', app.sound); dirty = true; }
+  if (o) { assignOrder(run, o.id, app.selStaff); app.sel = null; sfx('click', app.sound); dirty = true; }
 }
 function quickAnswer() {
   const run = app.run;
@@ -165,14 +212,24 @@ const actions = {
   layoutReset: () => { const c = app.run; setLayout(c, LAYOUTS[stageById(c.stageId).layout]); dirty = true; },
   openShop: () => { if (openShop(app.run)) { app.layoutSel = null; app.paused = false; go('play'); } },
   selStaff: (d) => { app.selStaff = Number(d.v); dirty = true; },
+  tapOrder: (d) => applyTap('order', Number(d.id)),
+  tapStaff: (d) => applyTap('staff', Number(d.v)),
+  tapStation: (d) => applyTap('station', d.id),
+  tapDoor: () => {
+    if (app.screen === 'market') actions.openShop();
+    else if (app.run && app.run.phase === 'sunset') actions.proceed();
+  },
+  pop: (d) => { app.pop = app.pop?.type === d.v ? null : { type: d.v }; focusNext = d.v !== 'cat'; dirty = true; },
+  closePop: () => { app.pop = null; dirty = true; },
+  clearSel: () => { app.sel = null; dirty = true; },
   assign: (d) => { assignOrder(app.run, Number(d.id), Number(d.v)); sfx('click', app.sound); dirty = true; },
   answer: (d) => { answerCall(app.run, Number(d.v), Number(d.id)); sfx('click', app.sound); dirty = true; },
-  explain: (d) => { if (explainOrder(app.run, Number(d.id))) { const o = app.run.orders.find((x) => x.id === Number(d.id)); app.modal = { type: 'guide', id: MENU[o.menuId].guide }; markGuide(app.campaign, MENU[o.menuId].guide); } dirty = true; focusNext = true; },
+  explain: (d) => { if (explainOrder(app.run, Number(d.id))) { const o = app.run.orders.find((x) => x.id === Number(d.id)); app.modal = { type: 'guide', id: MENU[o.menuId].guide }; markGuide(app.campaign, MENU[o.menuId].guide); } app.sel = null; dirty = true; focusNext = true; },
   pause: () => { app.paused = !app.paused; dirty = true; },
   speed: (d) => { app.speed = Number(d.v); dirty = true; },
   tipsOff: () => { app.tipsOff = true; dirty = true; },
   togglePanel: (d) => { app.panels = { ...app.panels, [d.v]: !app.panels[d.v] }; dirty = true; },
-  proceed: () => { proceed(app.run); if (app.run.phase === 'report') goReport(); else { sfx('night', app.sound); dirty = true; focusNext = true; } },
+  proceed: () => { app.pop = null; app.sel = null; proceed(app.run); if (app.run.phase === 'report') goReport(); else { sfx('night', app.sound); dirty = true; focusNext = true; } },
   startNext: () => startStage(Math.min(5, app.run.stageId + 1), { autopilot: !!app.run.policy }),
   retry: () => startStage(app.run.stageId, { autopilot: !!app.run.policy }),
   post: (d) => {
@@ -226,12 +283,27 @@ root.addEventListener('change', (e) => {
   const fn = el && changes[el.dataset.change];
   if (fn) { fn(el); render(); }
 });
+// Tap ripple at the pointer (a short-lived element outside the patched tree, so re-renders do not cut it off).
+root.addEventListener('pointerdown', (e) => {
+  if (app.reduce || !e.target.closest('button')) return;
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  r.setAttribute('aria-hidden', 'true');
+  r.style.left = `${e.clientX}px`; r.style.top = `${e.clientY}px`;
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 500);
+});
 
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
-  if (e.key === 'Escape') { if (app.modal && app.modal.type !== 'brief') { actions.closeModal(); render(); } else if (app.modal) { actions.closeModal(); render(); } return; }
+  if (e.key === 'Escape') {
+    if (app.pop) actions.closePop();
+    else if (app.modal) actions.closeModal();
+    else if (app.sel) actions.clearSel();
+    render(); return;
+  }
   if (typing) return;
   const k = e.key.toLowerCase();
   if (app.modal) return;
@@ -262,9 +334,9 @@ function startDemo() {
     { cap: 'demo.step.market', min: 5200, enter: () => { startStage(3, { autopilot: true }); }, done: () => true },
     { cap: 'demo.step.day', min: 0, enter: () => { openShop(app.run); app.speed = 8; go('play'); }, done: () => app.run.phase === 'sunset' },
     { cap: 'demo.step.sunset', min: 5600, enter: () => {}, done: () => true },
-    { cap: 'demo.step.night', min: 0, enter: () => { proceed(app.run); app.speed = 8; if (app.run.phase === 'report') goReport(); }, done: () => app.run.phase === 'report' },
-    { cap: 'demo.step.report', min: 7500, enter: () => { if (app.screen !== 'report') goReport(); setTimeout(() => document.querySelector('.lesson')?.scrollIntoView({ block: 'center' }), 60); }, done: () => true },
-    { cap: 'demo.step.compare', min: 7000, enter: () => { app.shadow = shadowCompare(app.run, app.policy); dirty = true; setTimeout(() => document.querySelector('table.cmp')?.scrollIntoView({ block: 'center' }), 80); }, done: () => true },
+    { cap: 'demo.step.night', min: 0, enter: () => { proceed(app.run); app.speed = 3; if (app.run.phase === 'report') goReport(); }, done: () => app.run.phase === 'report' },
+    { cap: 'demo.step.report', min: 7500, enter: () => { if (app.screen !== 'report') goReport(); setTimeout(() => scrollCardTo('.lesson'), 60); }, done: () => true },
+    { cap: 'demo.step.compare', min: 7000, enter: () => { app.shadow = shadowCompare(app.run, app.policy); dirty = true; setTimeout(() => scrollCardTo('table.cmp'), 80); }, done: () => true },
     { cap: 'demo.step.plan', min: 7000, enter: () => go('plan'), done: () => true },
     { cap: 'demo.step.plan', min: 0, enter: () => stopDemo(), done: () => true },
   ];
@@ -302,6 +374,7 @@ setInterval(() => {
   const before = app.toasts.length;
   app.toasts = app.toasts.filter((x) => x.until > now);
   if (app.toasts.length !== before) dirty = true;
+  if (app.coins.length && app.coins[0].until <= now) { app.coins = app.coins.filter((x) => x.until > now); dirty = true; }
   if (app.hit && now > hitUntil) { app.hit = false; dirty = true; }
   if (app.flash && now > flashUntil) { app.flash = false; dirty = true; }
   const run = app.run;
@@ -319,5 +392,6 @@ setInterval(() => {
 }, 40);
 
 if (params.get('demo') === '1') startDemo();
+fit();
 render();
 window.__app = app; // handy for debugging in the console

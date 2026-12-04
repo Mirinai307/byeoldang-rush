@@ -7,10 +7,17 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const TYPES = { '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8' };
 const ALLOWED = /^\/(?:src|data)(?:\/[A-Za-z0-9_-]+)*\/[A-Za-z0-9_.-]+\.(?:mjs|css|json)$/;
+const ASSET_TYPES = { '.png': 'image/png', '.gif': 'image/gif', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.md': 'text/plain; charset=utf-8' };
+const ASSETS = /^\/assets(?:\/[A-Za-z0-9 _()-]+)*\/[A-Za-z0-9 _().-]+\.(?:png|gif|ogg|mp3|md)$/;
 
 export function resolveAsset(rawUrl) {
   const pathname = (rawUrl ?? '').split(/[?#]/)[0];
   if (pathname === '/' || pathname === '/index.html') return ['index.html', TYPES['.html']];
+  if (pathname.startsWith('/assets/')) {
+    let decoded; try { decoded = decodeURIComponent(pathname); } catch { return null; }
+    if (!ASSETS.test(decoded) || decoded.includes('..')) return null;
+    return [decoded.slice(1), ASSET_TYPES[decoded.slice(decoded.lastIndexOf('.'))]];
+  }
   if (!ALLOWED.test(pathname) || pathname.includes('..')) return null; // exact pattern: no %-escapes, no backslashes, no dot segments
   const ext = pathname.slice(pathname.lastIndexOf('.'));
   return [pathname.slice(1), TYPES[ext]];

@@ -144,10 +144,10 @@ test('views: horror UI carries function (sun bar, numeric ghost timers + icons, 
   const html = renderApp(mkApp({ screen: 'play', run: night, campaign: demo }));
   assert.match(html, /role="progressbar"/);
   assert.match(html, /theme-night/);
-  assert.match(html, /ch-ghost/);
+  assert.match(html, /class="gh[ "]/);
   assert.match(html, /\d+m left/);
   assert.doesNotMatch(html, /T-\d+/);
-  assert.match(html, /[👻👺🏮] \d+m left/u);
+  assert.match(html, /class="gi">[👻👺🏮]<\/span> \d+m left/u);
   assert.match(html, /class="souls[ "]/);
   assert.match(html, /saved/);
   // cursed station: force a pressure value
@@ -162,17 +162,19 @@ test('views: horror UI carries function (sun bar, numeric ghost timers + icons, 
   assert.match(renderApp(mkApp({ screen: 'play', run: day, campaign: demo })), /--dusk:0\.5/);
 });
 
-test('views: urgent tickets show a warning sign and number (colour is never the only signal); channel icons differ', () => {
+test('views: urgent guests show a warning sign and number (colour is never the only signal); channel avatars differ', () => {
   const c = makeDemoCampaign();
   const run = beginStage(c, 3, DEFAULT_POLICY); openShop(run); run.sched = [];
   run.sched.push({ at: 1, channel: 'delivery', menuId: 'original', qty: 1, tourist: false, i: 0 }, { at: 1, channel: 'walk', menuId: 'original', qty: 1, tourist: true, i: 1 });
   tick(run);
   run.orders.find((o) => o.channel === 'walk').patienceLeft = 4;
   const html = renderApp(mkApp({ screen: 'play', run, campaign: c }));
-  assert.match(html, /⚠ ⏳ patience 4/);
+  assert.match(html, /class="guest ch-walk st-\w+[^"]*urgent[^"]*"/);
+  assert.match(html, /<b class="gt">⚠ ⏳ patience 4<\/b>/);
   assert.match(html, /🛵 rider in/);
-  assert.match(html, /🌏 Tourist/);
-  assert.match(html, /aria-label="Send ticket \d+ to cook 1"/);
+  assert.match(html, /class="guest ch-delivery[^"]*"[^>]*>[\s\S]*?<span class="chr rider/);
+  assert.match(html, /aria-label="Order \d+: [^"]*Tourist guest[^"]*Tap to select\."/);
+  assert.match(html, /<i class="tourico" aria-hidden="true">🌏<\/i>/);
 });
 
 test('views: escaping of text values', () => {
@@ -272,8 +274,12 @@ test('guide cards: unlock marks them seen; each card has pronunciation, spice an
   assert.equal(GUIDE_SPICE.tteokbokki > 0, true);
 });
 
-/* ---------- polish pass: toasts, environment, staff, night, mobile ---------- */
-test('toasts: at most 2 are shown, inline in the HUD on the play screen (never over the board or log)', async () => {
+/* ---------- game-mode scene: toasts, environment, staff, night ---------- */
+const cssRule = (css, sel) => { const i = css.indexOf('\n' + sel + ' {'); assert.ok(i >= 0, `css rule ${sel}`); return css.slice(i, css.indexOf('}', i)); };
+const lumOf = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const ratioOf = (a, b) => { const [x, y] = [lumOf(a), lumOf(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+
+test('toasts: at most 2 are shown, floating inside the stage (never a page element)', async () => {
   const { visibleToasts, toastsHtml, MAX_TOASTS } = await import('../src/ui/views.mjs');
   const many = [1, 2, 3, 4, 5].map((n) => ({ text: `served ${n}`, kind: 'good', until: 1 }));
   assert.equal(MAX_TOASTS, 2);
@@ -283,52 +289,38 @@ test('toasts: at most 2 are shown, inline in the HUD on the play screen (never o
   const play = renderApp(mkApp({ screen: 'play', run, toasts: many }));
   assert.equal((play.match(/class="toast /g) || []).length, 2);
   assert.equal((play.match(/class="toasts/g) || []).length, 1, 'only one toast container');
-  assert.ok(play.indexOf('class="toasts inline"') > play.indexOf('<header class="hud">') && play.indexOf('class="toasts inline"') < play.indexOf('</header>'));
+  const stage = play.slice(play.indexOf('<main id="main"'), play.lastIndexOf('</main>'));
+  assert.ok(stage.includes('class="toasts inline"'), 'toasts live inside the stage');
   const main = read('src/main.mjs');
   assert.match(main, /app\.toasts\.slice\(-2\)/);
   assert.match(main, /ms = 2400/);
-  const css = read('src/styles.css');
-  assert.match(css, /\.toasts \{ position: fixed; right:/);
-  assert.match(css, /\.toasts\.inline \{ position: static;/);
+  assert.match(cssRule(read('src/styles.css'), '.toasts'), /position: absolute;[^}]*pointer-events: none/);
 });
 
-test('shop environment: bilingual menu board with real prices, window, door, queue, tables with guests, rider', () => {
+test('scene: chalkboard with the real names and prices, door with the OPEN sign, wall notice board and poster are objects', () => {
   const run = beginStage(makeDemoCampaign(), 3, null);
-  // manual run: stage 3 gives no free stock, so shop first; with zero stock walk-ins leave at once and nobody waits at the door
   for (const ing of Object.keys(INGREDIENTS)) assert.ok(buy(run, ing, 2), `buy ${ing}`);
   openShop(run);
   run.sched = [{ at: 1, channel: 'walk', menuId: 'original', qty: 1, tourist: true, i: 0 }, { at: 1, channel: 'walk', menuId: 'original', qty: 1, tourist: false, i: 1 }];
   playTo(run, 3);
   const html = renderApp(mkApp({ screen: 'play', run }));
-  assert.match(html, /class="shopfront" aria-hidden="true"/);
-  assert.match(html, /class="menuboard"/);
+  assert.match(html, /class="menuboard" aria-hidden="true"/);
   assert.match(html, /별당 원조 떡볶이/);
-  assert.match(html, /class="me">Byeoldang Original Tteokbokki/);
+  assert.match(html, /<span class="mt">Original Tteok<\/span><\/span><b>₩5,000<\/b>/, 'the chalkboard is one row of "name price" per dish');
   assert.match(html, /₩5,000/);
-  assert.match(html, /class="window"/);
-  assert.match(html, /class="door"/);
-  assert.match(html, /class="counter"/);
-  assert.match(html, /OPEN 영업중/);
-  assert.match(html, /class="cust/, 'customers wait at the door');
+  assert.match(html, /<span class="door obj"[^>]*aria-hidden="true"><span class="sign"><span class="f1">OPEN 영업중/, 'by day the door is decoration');
+  assert.match(html, /<button type="button" class="notice obj"[^>]*data-act="pop" data-v="notice"/);
+  assert.match(html, /<button type="button" class="poster obj"[^>]*data-act="pop" data-v="sns"/);
+  assert.match(html, /class="guest ch-walk/, 'customers stand in the shop');
   const ko = renderApp(mkApp({ screen: 'play', run, lang: 'ko' }));
-  assert.match(ko, /class="me">Byeoldang Original/, 'menu board is bilingual in Korean UI too');
+  assert.match(ko, /<span class="mt">원조 떡볶이<\/span>/, 'the menu board follows the UI language');
   assert.match(ko, /5,000원/);
-  // seated guest at a table once cooking
-  const o = run.orders.find((x) => x.channel === 'walk');
-  o.state = 'cooking';
-  assert.match(renderApp(mkApp({ screen: 'play', run })), /class="blk table"[^>]*><span class="top">🍽️<\/span><i class="sit/);
-  // rider waits at the door
-  const dRun = beginStage(makeDemoCampaign(), 3, DEFAULT_POLICY); openShop(dRun);
-  dRun.sched = [{ at: 1, channel: 'delivery', menuId: 'original', qty: 1, tourist: false, i: 0 }];
-  playTo(dRun, 2);
-  const d = dRun.orders.find((x) => x.channel === 'delivery');
-  d.state = 'ready';
-  assert.match(renderApp(mkApp({ screen: 'play', run: dRun })), /class="rider"/);
-  // window light follows the clock through --dusk
-  assert.match(read('src/styles.css'), /\.window::after \{[^}]*opacity: var\(--dusk/);
+  const m = beginStage(newCampaign(), 1, null);
+  assert.match(renderApp(mkApp({ screen: 'market', run: m })), /<button type="button" class="door obj"[^>]*data-act="tapDoor"/, 'in the market the door opens the shop');
+  assert.match(read('src/styles.css'), /\.floor \.spooky \.spr \{[^}]*opacity: var\(--dusk, 0\)/);
 });
 
-test('staff: carried item, speech bubble, tile transition, and idle text is correct when a task is queued', () => {
+test('staff: cooks are tappable, carry items, have a speech bubble, walk tile to tile, and report queued work', () => {
   const run = beginStage(newCampaign(), 1, null); openShop(run);
   run.sched = [{ at: 1, channel: 'walk', menuId: 'original', qty: 1, tourist: false, i: 0 }];
   playTo(run, 2);
@@ -337,94 +329,53 @@ test('staff: carried item, speech bubble, tile transition, and idle text is corr
   s.cur = null; o.state = 'queued'; o.staff = 0; if (!s.queue.includes(o.id)) s.queue.push(o.id);
   let html = renderApp(mkApp({ screen: 'play', run }));
   assert.match(html, new RegExp(`Next: ticket #${o.id}`));
-  assert.doesNotMatch(html, /class="status">💤/);
-  assert.match(html, /class="staff[^"]*idle/);
-  // empty queue: really idle
+  assert.match(html, /<button type="button" class="staff[^"]*idle[^"]*" style="--x:\d+;--y:\d+" data-act="tapStaff" data-v="0"/);
   s.queue = []; o.state = 'served';
-  assert.match(renderApp(mkApp({ screen: 'play', run })), /class="status">💤/);
-  // walking with a dish
+  assert.match(renderApp(mkApp({ screen: 'play', run })), /aria-label="Cook 1: 💤 [^"]+"/);
   o.state = 'working'; o.step = 1; s.cur = { kind: 'order', orderId: o.id, phase: 'walk', path: [[2, 2]], work: 0 };
   html = renderApp(mkApp({ screen: 'play', run }));
   assert.match(html, /class="staff[^"]*walking/);
   assert.match(html, /<i class="carry">🍲<\/i>/);
   assert.match(html, /class="say"><span class="sic">🚶<\/span><span class="stx">/);
   const css = read('src/styles.css');
-  assert.match(css, /\.staff \{[^}]*transition: left var\(--tick/);
-  assert.match(css, /\.staff\.walking \.cook \{ animation: walkbob/);
+  assert.match(cssRule(css, '.floor .staff'), /transition: left var\(--tick/);
+  assert.match(css, /\.chr\[data-anim="walk"\] \{ animation-duration/);
   assert.match(html, /--tick:\d+ms/);
 });
 
-test('night: floating ghosts with numeric timers, vignette + flicker, stinger sound only when sound is on', async () => {
+test('night: ghosts with numeric timers, vignette + flicker, stinger sound only when sound is on', async () => {
   const demo = makeDemoCampaign();
   const night = beginStage(demo, 3, DEFAULT_POLICY); openShop(night); playTo(night, 400); proceed(night); playTo(night, 90);
   const html = renderApp(mkApp({ screen: 'play', run: night, campaign: demo }));
-  assert.match(html, /class="gh" style="--gx:\d+%;--gy:\d+%"><b class="gt"><span class="gi">[👻👺🏮]<\/span> \d+m left<\/b><svg class="ghostsvg g\d"/u);
+  assert.match(html, /<button data-oid="g\d+" class="gh[^"]*" style="--gx:\d+%;--gy:\d+%;--drop:\d+px;z-index:\d+" type="button" data-act="tapOrder" data-id="\d+"[^>]*><span class="obub">[\s\S]*?<\/span><b class="gt"><span class="gi">[👻👺🏮]<\/span> \d+m left<\/b><span class="ghostimg (?:cute|creepy)"/u);
   assert.match(html, /AFTER HOURS/);
   const css = read('src/styles.css');
   assert.match(css, /\.theme-night \.dim \{ background: radial-gradient/);
   assert.match(css, /\.theme-night \.dim::after[^}]*animation: lampflick/);
   assert.match(css, /\.reduce \*::after/, 'reduce-motion switch also stops pseudo-element animation');
-  assert.match(css, /\.gh \{[^}]*animation: ghin/);
-  assert.match(css, /\.st\.cursed \{[^}]*box-shadow/);
-  // text colour must come from the theme, not from :root (this made night HUD text unreadable)
-  assert.match(css, /\.app \{[^}]*color: var\(--ink\)/);
+  assert.match(css, /\n\.gh \{ animation: ghin/);
+  assert.match(css, /\.st\.cursed \.art \{[^}]*drop-shadow/);
+  assert.match(css, /\n\.app \{[^}]*color: var\(--ink\)/, 'text colour comes from the theme');
   const audio = read('src/ui/audio.mjs');
   assert.match(audio, /stinger: \(\) =>/);
   assert.match(read('src/main.mjs'), /night: \['night', 'ghost', 'stinger'\]/);
   const { sfx } = await import('../src/ui/audio.mjs');
-  assert.doesNotThrow(() => sfx('stinger', false)); // muted: no AudioContext is touched
+  assert.doesNotThrow(() => sfx('stinger', false));
 });
 
 test('contrast: night palette text/background pairs meet WCAG AA (4.5:1)', () => {
-  const lum = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
-  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
   const css = read('src/styles.css');
   const night = css.match(/\.app\.theme-night \{([^}]*)\}/)[1];
   const v = (name) => night.match(new RegExp(`--${name}: (#[0-9a-f]{6})`, 'i'))[1];
-  assert.ok(ratio(v('ink'), v('card')) >= 4.5);
-  assert.ok(ratio(v('muted'), v('card')) >= 4.5);
-  assert.ok(ratio(v('ink'), v('paper')) >= 4.5);
-  assert.ok(ratio('#ffffff', '#3b2754') >= 4.5, 'station tile at night');
-  assert.ok(ratio('#ffffff', '#000000') >= 4.5, 'ghost timer pill');
+  assert.ok(ratioOf(v('ink'), v('card')) >= 4.5);
+  assert.ok(ratioOf(v('muted'), v('card')) >= 4.5);
+  assert.ok(ratioOf(v('ink'), v('paper')) >= 4.5);
+  assert.ok(ratioOf('#fff4dc', '#8a4b2a') >= 4.5, 'HUD badge text on wood');
+  assert.ok(ratioOf('#3b2418', '#fffaf0') >= 4.5, 'bubble and card text on paper');
+  assert.ok(ratioOf('#f6ecd6', '#2f3b33') >= 4.5, 'chalkboard lettering');
+  assert.ok(ratioOf('#e9eeff', '#0f1a3c') >= 4.5, 'ghost bubble');
+  assert.ok(ratioOf('#ffffff', '#000000') >= 4.5, 'ghost timer pill');
 });
-
-test('tickets: no stray dotted edge or punch-hole handle; channel is still shown by icon and word', () => {
-  const css = read('src/styles.css');
-  assert.doesNotMatch(css, /\.ticket::after/);
-  assert.doesNotMatch(css, /\.ticket\.ch-(phone|delivery)[^}]*(dotted|dashed)/);
-  const run = beginStage(makeDemoCampaign(), 3, DEFAULT_POLICY); openShop(run);
-  run.sched = [{ at: 1, channel: 'delivery', menuId: 'original', qty: 1, tourist: false, i: 0 }];
-  playTo(run, 2);
-  const html = renderApp(mkApp({ screen: 'play', run }));
-  assert.match(html, /🛵<\/span> <b>#\d+<\/b> <span class="chn">Delivery/);
-});
-
-test('labels are larger: station labels, stock counts and log text', () => {
-  const css = read('src/styles.css');
-  const px = (re) => { const m = css.match(re); return m && parseFloat(m[1]); };
-  assert.ok(px(/\.st \.lb \{ font-size: clamp\(([\d.]+)rem/) >= 0.6);
-  assert.ok(px(/\.logbox, \.log \{ font-size: ([\d.]+)rem/) >= 1);
-  assert.ok(px(/\.stk \{[^}]*font-size: ([\d.]+)rem/) >= 1);
-  const run = beginStage(newCampaign(), 1, null); openShop(run);
-  const html = renderApp(mkApp({ screen: 'play', run }));
-  assert.match(html, /class="stk"[^>]*><span class="se"[^>]*>[^<]+<\/span><span class="sn">[^<]+<\/span><b>\d+<\/b>/);
-});
-
-test('390px layout: single column grid with shrinkable items, no horizontal overflow rules missing', () => {
-  const css = read('src/styles.css');
-  assert.match(css, /\.main \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(css, /\.main > \* \{ min-width: 0; \}/);
-  const mobile = css.slice(css.indexOf('@media (max-width: 520px)'));
-  assert.match(mobile, /html, body \{ overflow-x: hidden; \}/);
-  assert.match(mobile, /\.shopfront/);
-  assert.match(mobile, /\.toasts\.inline \{ flex-basis: 100%/);
-  assert.match(css, /@media \(min-width: 900px\) \{ \.main \{ grid-template-columns: minmax\(0, 1\.5fr\) minmax\(320px, 1fr\)/);
-});
-
-/* ---------- design pass 2: cozy day shop, haunted night, dusk, HUD, mobile, title ---------- */
-const cssRule = (css, sel) => { const i = css.indexOf(sel + ' {'); assert.ok(i >= 0, `css rule ${sel}`); return css.slice(i, css.indexOf('}', i)); };
-const lumOf = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
-const ratioOf = (a, b) => { const [x, y] = [lumOf(a), lumOf(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 
 test('art: stations, people, cooks, rider and ghosts are inline SVG with no external references', async () => {
   const art = await import('../src/ui/art.mjs');
@@ -439,52 +390,38 @@ test('art: stations, people, cooks, rider and ghosts are inline SVG with no exte
     assert.doesNotMatch(s, /https?:|<image|<img|xlink:href|url\((?!#)/);
   }
   assert.match(art.stationArt('heat'), /class="steam"/, 'pot has steam');
-  assert.match(art.stationArt('heat'), /#d8381f/, 'pot is red');
   assert.match(art.stationArt('fryer'), /class="bub b1"/, 'fryer has bubbling oil');
   assert.match(art.stationArt('phone', { ringing: true }), /class="art-svg art-phone ringing"/);
   assert.equal(art.stationArt('nope'), '');
-  assert.match(art.personArt(1, true), /class="person tour"/);
-  assert.match(art.ghostArt(0), /fill-opacity/, 'ghosts are translucent');
   const title = art.titleArt();
   assert.match(title, /preserveAspectRatio="xMidYMax slice"/);
   assert.match(title, /별당 분식/);
   assert.match(title, /clip-path="url\(#tnightclip\)"/, 'half day, half haunted');
-  assert.match(title, /符/, 'talismans on the haunted half');
 });
 
-test('day scene: drawn stations, big named cooks with an attached task bubble, seated guests, bilingual menu board', () => {
+test('day scene: drawn stations are tappable buttons, named cooks with a task bubble, guests with order bubbles', () => {
   const run = beginStage(makeDemoCampaign(), 3, null);
   for (const ing of Object.keys(INGREDIENTS)) buy(run, ing, 2);
   openShop(run);
   run.sched = [{ at: 1, channel: 'walk', menuId: 'original', qty: 1, tourist: true, i: 0 }, { at: 1, channel: 'walk', menuId: 'original', qty: 1, tourist: false, i: 1 }];
   playTo(run, 3);
   const html = renderApp(mkApp({ screen: 'play', run }));
-  assert.match(html, /class="scene"/);
-  for (const st of ['heat', 'fryer', 'fridge', 'pack', 'phone']) assert.match(html, new RegExp(`class="st st-${st}[^"]*"[^>]*>\\s*<span class="art"><svg class="art-svg art-${st}`));
-  assert.match(html, /class="cook"><svg class="cooksvg"/);
+  for (const st of ['heat', 'fryer', 'fridge', 'pack', 'phone']) assert.match(html, new RegExp(`<button type="button" class="st st-${st}[^"]*" style="[^"]*" data-act="tapStation" data-id="${st}"[^>]*><span class="art st-${st}[^"]*" style="[^"]*"><img class="base"`));
+  assert.match(html, /class="cook" data-face="(se|sw|ne|nw)"><span class="chr cookchr"/);
   assert.match(html, /<em class="tag">Cook 1<\/em>/);
   assert.match(renderApp(mkApp({ screen: 'play', run, lang: 'ko' })), /<em class="tag">직원 1<\/em>/);
   assert.match(html, /<span class="say"><span class="sic">/);
-  assert.match(html, /class="cust tour"><svg class="person tour"/, 'tourists queue at the door');
-  assert.match(html, /class="awning"/);
-  assert.doesNotMatch(html, /class="em"/, 'emoji station icons are gone');
-  run.orders.find((o) => o.channel === 'walk').state = 'cooking';
-  assert.match(renderApp(mkApp({ screen: 'play', run })), /<i class="sit[^"]*"><svg class="person/, 'guest sits at the table');
+  assert.match(html, /class="guest ch-walk[^"]*tourist[^"]*"[\s\S]*?<span class="chr tourist"/, 'tourists stand in the shop');
+  assert.match(html, /<span class="obub"><span class="ring" style="--p:\d+"><span class="mi"><img src="\.\/assets\/iso\/food\/pot-stew_se\.png" alt="" draggable="false"><\/span><\/span><span class="mn">Tteok<\/span>/);
   const css = read('src/styles.css');
-  assert.ok(parseFloat(cssRule(css, '.scene .menuboard .mk').match(/font-size: ([\d.]+)rem/)[1]) >= 1.1, 'Korean dish names are large');
-  assert.ok(parseFloat(cssRule(css, '.scene .menuboard b').match(/font-size: ([\d.]+)rem/)[1]) >= 1.1, 'price is large');
-  assert.match(cssRule(css, '.scene .menuboard .me'), /font-size: \.8\d?rem/, 'English line under it');
-  // cook sprite is about twice the old 1.7rem emoji: 1.15 floor-cells wide and 1.5x taller than wide
-  assert.match(cssRule(css, '.scene .staff .cook'), /width: calc\(var\(--cw\) \* 1\.15\)/);
-  assert.match(cssRule(css, '.scene .floor'), /container-type: inline-size/);
-  assert.match(cssRule(css, '.scene .floor'), /aspect-ratio: 11 \/ 6\.4/, 'less empty floor than the old 11 / 7');
   assert.match(css, /@keyframes steam/);
   assert.match(css, /@keyframes bub /);
+  assert.match(css, /\.st\.busy \.steam i \{ animation: steam/, 'steam only while the station is cooking');
 });
 
-test('night scene: ghosts at tables and door with minute timers, cursed station cracks, fog, lamp, talismans, shake on a curse', () => {
+test('night scene: ghosts, cursed station cracks, fog, lamp, talismans, handprints, shake on a curse', async () => {
   const demo = makeDemoCampaign();
-  const night = beginStage(demo, 3, DEFAULT_POLICY); openShop(night); playTo(night, 400); proceed(night); playTo(night, 90);
+  const night = beginStage(demo, 3, DEFAULT_POLICY); openShop(night); playTo(night, 400); proceed(night); playTo(night, 30);
   night.stations.heat.pressure = 99;
   const html = renderApp(mkApp({ screen: 'play', run: night, campaign: demo }));
   assert.match(html, /class="fogwrap"/);
@@ -492,38 +429,39 @@ test('night scene: ghosts at tables and door with minute timers, cursed station 
   assert.match(html, /class="lamp"><svg class="lampsvg"/);
   assert.match(html, /class="cone"/);
   assert.equal((html.match(/class="talisman t\d">符/g) || []).length, 3);
+  assert.equal((html.match(/class="hand h\d"><svg class="handsvg"/g) || []).length, 2);
   assert.match(html, /class="sign after"/);
   assert.match(html, /<svg class="crack"/, 'cursed station is cracked');
   assert.match(html, /st-heat[^"]*cursed/);
-  assert.match(html, /class="gh"/);
-  assert.doesNotMatch(renderApp(mkApp({ screen: 'play', run: night, campaign: demo, hit: false })), /class="scene hit"/);
-  assert.match(renderApp(mkApp({ screen: 'play', run: night, campaign: demo, hit: true })), /class="scene hit"/);
+  assert.match(html, /class="gh/);
+  assert.doesNotMatch(renderApp(mkApp({ screen: 'play', run: night, campaign: demo, hit: false })), /class="floorwrap hit"/);
+  assert.match(renderApp(mkApp({ screen: 'play', run: night, campaign: demo, hit: true })), /class="floorwrap hit"/);
   const day = beginStage(demo, 3, DEFAULT_POLICY); openShop(day);
-  assert.doesNotMatch(renderApp(mkApp({ screen: 'play', run: day, campaign: demo })), /class="fogwrap"|class="lamp"|class="talisman/);
+  assert.doesNotMatch(renderApp(mkApp({ screen: 'play', run: day, campaign: demo })), /class="fogwrap"|class="lamp"|class="talisman|class="hand /);
   const css = read('src/styles.css');
   assert.match(cssRule(css, '.fog'), /animation: fogdrift/);
   assert.match(cssRule(css, '.lamp .cone'), /animation: lampcone/);
-  assert.match(cssRule(css, '.scene.hit .shopfront, .scene.hit .floor, .scene.hit .ghostlayer'), /animation: boardshake/);
+  assert.match(cssRule(css, '.floorwrap.hit .floor'), /animation: boardshake/);
   assert.match(cssRule(css, '.theme-night .dim'), /radial-gradient/, 'screen-edge vignette');
-  assert.match(cssRule(css, '.scene .st.cursed'), /rgba\(255, 40, 30/, 'red glow');
-  // palette is blue-black, not purple, and the demo banner has no bright blue block
+  assert.match(cssRule(css, '.st.cursed .art'), /rgba\(255, 40, 30/, 'red glow');
   assert.match(css, /\.app\.theme-night \{ --paper: #070b16;/);
+  assert.match(css, /\.theme-night \.dim::after \{[^}]*animation: lampflick 7s infinite, blackout 23s infinite/);
   assert.doesNotMatch(cssRule(css, '.demobar'), /#1a73e8/);
   assert.match(css, /\.theme-night \.demobar/);
-  // reduce motion switches off fog drift, flicker and shake (blanket rule + explicit fog rule)
   assert.match(css, /\.reduce \*, \.reduce \*::before, \.reduce \*::after \{ animation: none !important/);
-  assert.match(css, /\.reduce \.duskfx, \.reduce \.fog \{ animation: none !important; \}/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \*, \*::before, \*::after \{ animation: none !important/);
-  // the curse feed event drives the shake
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\*, \*::before, \*::after \{ animation: none !important/);
   assert.match(read('src/main.mjs'), /if \(f\.key === 'cursed'\) \{ app\.hit = true;/);
+  assert.match(read('src/ui/audio.mjs'), /wail: \(\) =>/);
+  assert.match(read('src/main.mjs'), /sfx\('wail', app\.sound\)/);
+  assert.match((await import('../src/ui/art.mjs')).handArt(), /^<svg /);
 });
 
-test('night contrast (AA) for the pass-2 colours', () => {
+test('night contrast (AA) for the night colours', () => {
   assert.ok(ratioOf('#ffffff', '#d93a2a') >= 4.5, 'primary button at night');
   assert.ok(ratioOf('#ff8a70', '#12081c') >= 4.5, 'AFTER HOURS sign');
   assert.ok(ratioOf('#ffe0d8', '#14091a') >= 4.5, 'night banner');
-  assert.ok(ratioOf('#e9eeff', '#0f1a3c') >= 4.5, 'ghost ticket');
-  assert.ok(ratioOf('#ffffff', '#000000') >= 4.5, 'ghost timer pill');
+  assert.ok(ratioOf('#e9eeff', '#141c3a') >= 4.5, 'night HUD badge');
+  assert.ok(ratioOf('#e9eeff', '#0c1630') >= 4.5, 'night popup');
   assert.ok(ratioOf('#fff4e2', '#3a1410') >= 4.5, 'demo bar by day');
   assert.ok(ratioOf('#e9eeff', '#0a0f22') >= 4.5, 'demo bar by night');
 });
@@ -536,6 +474,7 @@ test('dusk cinematic: red-to-dark sky, big title (EN/KO), OPEN sign flips, card 
   assert.match(en, /class="duskfx" aria-hidden="true"><div class="dsky"><\/div><p class="dtitle">The ghosts are coming…<\/p>/);
   assert.match(renderApp(mkApp({ screen: 'play', run: ok, campaign: demo, lang: 'ko' })), /귀신이 온다…/);
   assert.match(en, /class="sign flip"><span class="f1">OPEN 영업중<\/span><span class="f2">AFTER HOURS<\/span>/);
+  assert.match(en, /<button type="button" class="door obj"[^>]*data-act="tapDoor"/, 'at sunset the door leads on');
   assert.match(en, /class="overlay dusk-in"/);
   assert.match(en, /data-act="proceed"/, 'no dead end');
   const bad = beginStage(newCampaign(), 1, null); openShop(bad); playTo(bad, 400);
@@ -545,75 +484,68 @@ test('dusk cinematic: red-to-dark sky, big title (EN/KO), OPEN sign flips, card 
   assert.match(cssRule(css, '.dsky'), /#ff7a3a/);
   assert.match(cssRule(css, '.overlay.dusk-in'), /animation: cardin \.6s 2\.4s both/);
   assert.match(css, /\.reduce \.duskfx \{ display: none; \}/);
-  assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.duskfx \{ display: none; \}/);
+  assert.match(css, /prefers-reduced-motion: reduce\) \{[^@]*\.duskfx \{ display: none; \}/);
   assert.match(read('src/ui/audio.mjs'), /sunset: \(\) => \{\s*tone\(587/, 'ghost chime');
   assert.match(read('src/main.mjs'), /sfx\('sunset', app\.sound\)/);
   assert.match(read('src/main.mjs'), /cap: 'demo\.step\.sunset', min: 5600/, 'demo lingers long enough to show the cinematic and card');
 });
 
-test('HUD: one top bar (stage, clock + sun bar, cash, rating, goal), grouped controls with visible labels, timers read "57m left"', () => {
+test('HUD: corner badges only (clock + sun bar, coins, rating, goal, orders; gear, sound, language), no paragraphs', () => {
   const demo = makeDemoCampaign();
   const day = beginStage(demo, 3, DEFAULT_POLICY); openShop(day); playTo(day, 40);
   const html = renderApp(mkApp({ screen: 'play', run: day, campaign: demo }));
-  assert.match(html, /<div class="hudrow top">/);
-  assert.match(html, /class="stat"[^>]*>💰/);
-  assert.match(html, /class="goalp stat"/);
-  assert.match(html, /class="gbar"/);
-  assert.doesNotMatch(html, /class="souls/, 'souls counter is the night score, not shown by day');
-  assert.match(html, /class="hudctl"/);
-  assert.equal((html.match(/class="grp" role="group"/g) || []).length, 2, 'two control groups');
-  for (const label of ['Pause', 'Sound', 'Help', 'Guide']) assert.match(html, new RegExp(`<span class="bl"> ${label}</span>`));
-  assert.match(html, /data-act="guide"[^>]*title="Bunsik Guide"/, 'icon buttons also have tooltips');
-  assert.match(renderApp(mkApp({ screen: 'play', run: day, campaign: demo, lang: 'ko' })), /<span class="bl"> 소리<\/span>/);
+  const hud = html.slice(html.indexOf('<div class="hud">'), html.indexOf('<div class="toasts'));
+  assert.match(hud, /<div class="badge tl">/);
+  assert.match(hud, /role="progressbar"/);
+  assert.match(hud, /<div class="badge tr">/);
+  assert.match(hud, /class="stat coins"[^>]*>💰/);
+  assert.match(hud, /class="goalp stat"/);
+  assert.match(hud, /class="gbar"/);
+  assert.match(hud, /class="stat orders">🧾 orders \d+/);
+  assert.match(hud, /data-act="pop" data-v="menu"/);
+  assert.match(hud, /data-act="toggleSound"[^>]*aria-pressed="false"/);
+  assert.match(hud, /data-act="setLang" data-v="ko"/);
+  assert.doesNotMatch(hud, /<p[ >]|<header|<nav /, 'no text paragraphs or page header during play');
+  assert.doesNotMatch(hud, /class="souls/, 'souls counter is the night score, not shown by day');
+  assert.match(renderApp(mkApp({ screen: 'play', run: day, campaign: demo, lang: 'ko' })), /data-act="setLang" data-v="en"/);
+  const menu = renderApp(mkApp({ screen: 'play', run: day, campaign: demo, pop: { type: 'menu' } }));
+  assert.match(menu, /class="pop pop-menu"/);
+  assert.match(menu, /data-act="pause"/);
+  assert.equal((menu.match(/data-act="speed"/g) || []).length, 4);
+  assert.match(menu, /data-act="modal" data-v="help"/);
+  assert.match(menu, /data-act="guide"/);
   const night = beginStage(demo, 3, DEFAULT_POLICY); openShop(night); playTo(night, 400); proceed(night); playTo(night, 90);
   const nh = renderApp(mkApp({ screen: 'play', run: night, campaign: demo }));
   assert.match(nh, /class="souls stat"/);
   assert.doesNotMatch(nh, /class="goalp/);
-  assert.match(nh, /class="timer">(?:⚠ )?[👻👺🏮] \d+m left/u);
+  assert.match(nh, /class="gt"><span class="gi">[👻👺🏮]<\/span> \d+m left/u, 'ghost timers stay numeric on the ghosts themselves');
   assert.match(renderApp(mkApp({ screen: 'play', run: night, campaign: demo, lang: 'ko' })), /\d+분 남음/);
   assert.equal(t('en', 'ticket.minLeft', { n: 57 }), '57m left');
   assert.equal(t('ko', 'ticket.minLeft', { n: 57 }), '57분 남음');
   assert.doesNotMatch(read('src/ui/views.mjs'), /T-\$\{/);
 });
 
-test('phones: board first and scaled to width (no swipe), compact ticket grid, bottom bar, collapsible stock/log, 44px targets', () => {
-  const css = read('src/styles.css');
-  // all phone-width blocks (the layout fix appended another one)
-  const mobile = css.split('@media (max-width: 520px)').slice(1).join('\n@media (max-width: 520px)');
-  assert.match(mobile, /button, \.topbar button \{ min-height: 44px; \}/);
-  assert.match(mobile, /\.hudctl \{ position: fixed; left: 0; right: 0; bottom: 0;/);
-  assert.match(mobile, /\.hudctl button, \.hudrow\.controls button \{ min-width: 44px; min-height: 44px;/);
-  assert.match(mobile, /\.ticket \.t4 button \{ min-height: 44px; min-width: 44px;/);
-  assert.match(mobile, /\.ticketlist \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(mobile, /\.collapsible:not\(\.open\) \.pbody \{ display: none; \}/);
-  assert.match(mobile, /\.staffchip \{ min-height: 44px;/);
-  assert.doesNotMatch(mobile, /(?:\.floor|\.scene|\.boardwrap|\.shopfront)[^{}]*\{[^}]*overflow-x: (?:auto|scroll)/, 'the board never scrolls sideways');
-  assert.doesNotMatch(css, /\.scene[^{}]*\{[^}]*(?<![-\w])width: \d+(?:px|rem)/, 'board scales with its container, no fixed width');
-  // DOM order: board, then calls/tickets, then stock and log
-  const run = beginStage(makeDemoCampaign(), 3, DEFAULT_POLICY); openShop(run); playTo(run, 5);
-  const html = renderApp(mkApp({ screen: 'play', run, campaign: makeDemoCampaign() }));
-  const at = (s) => html.indexOf(s);
-  assert.ok(at('class="scene') < at('class="panel tix"') && at('class="panel tix"') < at('class="panel stockp') && at('class="panel stockp') < at('class="panel logp'));
-  assert.match(html, /class="panel stockp collapsible"><div class="phead"><h3>📦 Stock/);
-  assert.match(html, /data-act="togglePanel" data-v="stock" aria-expanded="false"/);
-  assert.match(renderApp(mkApp({ screen: 'play', run, campaign: makeDemoCampaign(), panels: { stock: true } })), /class="panel stockp collapsible open"[\s\S]*aria-expanded="true"/);
-  assert.match(read('src/main.mjs'), /togglePanel: \(d\) =>/);
-});
-
-test('title key art: logo over a half-day, half-haunted shop front, still has every way forward', () => {
+test('title: shop exterior key art with a big "Tap to open" door, signs for demo/guide/help/about, a credits sign', async () => {
   for (const lang of LANGS) {
     const html = renderApp(mkApp({ lang }));
-    assert.match(html, /class="hero"/);
-    assert.match(html, /<svg class="keyart"/);
-    assert.match(html, /<h1><span class="t1">[^<]+<\/span><span class="vh">: <\/span><span class="t2">[^<]+<\/span><\/h1>/);
-    assert.match(html, /data-act="nav" data-v="stages"/);
+    assert.match(html, /<div class="world titleworld" aria-hidden="true"><svg class="keyart"/);
+    assert.match(html, /<h1 class="logo"><span class="t1">[^<]+<\/span><span class="vh">: <\/span><span class="t2">[^<]+<\/span><\/h1>/);
+    assert.match(html, /<button type="button" class="bigdoor" data-act="nav" data-v="stages" id="focus-first"/);
     assert.match(html, /data-act="demo"/);
+    assert.match(html, /class="pitch1"/);
+    assert.match(html, /data-act="modal" data-v="about"/);
+    assert.doesNotMatch(html, /class="pitch"|class="datanote"|<details/, 'long text lives in the About card');
     assertClean(html, `title ${lang}`);
   }
+  assert.match(renderApp(mkApp()), /Tap to open/);
+  assert.match(renderApp(mkApp({ lang: 'ko' })), /눌러서 영업 시작/);
   assert.match(renderApp(mkApp()), /<span class="t1">Byeoldang Rush<\/span>[\s\S]*<span class="t2">Haunted Bunsik<\/span>/);
-  const css = read('src/styles.css');
-  assert.match(cssRule(css, '.title .hero'), /border: 3px solid #ffd166/);
-  assert.match(cssRule(css, '.keyart'), /position: absolute; inset: 0/);
+  assert.match(renderApp(mkApp({ modal: { type: 'about' } })), /class="datanote"[\s\S]*class="foot"/);
+  assert.ok(t('en', 'title.line').length < 80);
+  assert.match(cssRule(read('src/styles.css'), '.titleworld .keyart'), /position: absolute; inset: 0/);
+  const title = (await import('../src/ui/art.mjs')).titleArt();
+  const scales = [...title.matchAll(/translate\(\d+ \d+\) scale\(([\d.]+)\)/g)].map((m) => parseFloat(m[1]));
+  assert.ok(scales.length >= 3 && Math.min(...scales) >= 2, `ghost scales ${scales}`);
 });
 
 /* ---------- persistence ---------- */
@@ -701,177 +633,37 @@ test('every module imported by main.mjs is served by the allow-list (so npm star
 });
 
 
-/* ---------- shop front layout (regression: counter flex-basis 100% in a nowrap row squeezed the menu board) ---------- */
-test('CSS: shop front is a compact grid strip, menu board is readable, bottom bar reserves space', () => {
-  const css = read('src/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
-  const fix = css.slice(css.lastIndexOf(':root { --bar-h'));
-  const fixBody = (re) => { const m = fix.match(re); assert.ok(m, `missing rule in layout fix: ${re}`); return m[1]; };
-  // menu board: Korean names never wrap inside a word
-  assert.match(fixBody(/(?:^|\n)\.menuboard\s*\{([^}]*)\}/), /word-break:\s*keep-all/);
-  // shop front: grid, menu column at least 40%, height capped
-  const sf = fixBody(/\.scene \.shopfront\s*\{([^}]*)\}/);
-  assert.match(sf, /display:\s*grid/);
-  assert.match(sf, /grid-template-columns:[^;]*minmax\(40%,\s*1fr\)/);
-  assert.match(sf, /max-height:\s*190px/);
-  // counter sits on its own row across all columns and is not a 100%-basis flex item
-  const ct = fixBody(/\.scene \.shopfront > \.counter\s*\{([^}]*)\}/);
-  assert.match(ct, /grid-column:\s*1 \/ -1/);
-  assert.match(ct, /grid-row:\s*2/);
-  assert.doesNotMatch(ct, /flex:/);
-  // mobile: shorter strip, same menu column rule, bar height reserved as padding
-  const mob = fix.slice(fix.indexOf('@media (max-width: 520px)'));
-  assert.ok(mob.startsWith('@media (max-width: 520px)'));
-  const msf = mob.match(/\.scene \.shopfront\s*\{([^}]*)\}/)[1];
-  assert.match(msf, /max-height:\s*150px/);
-  assert.match(msf, /minmax\(40%,\s*1fr\)/);
-  assert.match(mob.match(/\.play\s*\{([^}]*)\}/)[1], /padding-bottom:\s*calc\(var\(--bar-h\)/);
-  assert.match(mob.match(/\.hudctl\s*\{([^}]*)\}/)[1], /height:\s*calc\(var\(--bar-h\)/);
-  // desktop: HUD collapses to two rows so the floor stays above the fold
-  const desk = fix.slice(fix.indexOf('@media (min-width: 900px)'), fix.indexOf('@media (max-width: 520px)'));
-  assert.match(desk, /\.hudrow\.controls\s*\{\s*display:\s*contents/);
-});
-
-
-/* ---------- polish pass 4 ---------- */
-test('polish 4: toast row is in the HUD flow on desktop (no absolute overlay), HUD never overlaps a panel', () => {
-  const css = read('src/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
-  const desk = css.slice(css.lastIndexOf('@media (min-width: 900px)'), css.indexOf('@media (max-width: 520px)', css.lastIndexOf('@media (min-width: 900px)')));
-  const rule = desk.match(/\.hud \.toasts\.inline\s*\{([^}]*)\}/)[1];
-  assert.match(rule, /position:\s*static/);
-  assert.doesNotMatch(rule, /position:\s*absolute/);
-  assert.doesNotMatch(desk, /top:\s*calc\(100% \+/);
-});
-
-test('polish 4: station labels fit and cook badges sit beside the head', () => {
-  const run = beginStage(newCampaign(), 1, null); openShop(run);
-  const html = renderApp(mkApp({ screen: 'play', run }));
-  assert.match(html, /st-pack[^>]*title="Pack/);
-  assert.match(html, /<span class="lb">Pack<\/span>/);
-  assert.match(renderApp(mkApp({ screen: 'play', run, lang: 'ko' })), /<span class="lb">포장<\/span>/);
-  const css = read('src/styles.css');
-  const p4 = css.slice(css.lastIndexOf('Polish pass 4'));
-  assert.match(cssRule(p4, '.scene .st .lb'), /overflow: visible/);
-  assert.match(cssRule(p4, '.scene .staff .say'), /left: calc\(50% \+ var\(--cw\) \* \.42\)/);
-  assert.match(cssRule(p4, '.scene .staff.idle .say .stx'), /display: none/);
-});
-
-test('polish 4: ghosts are pale, glowing and larger; timer pill is white on black', async () => {
-  const art = await import('../src/ui/art.mjs');
-  const g = art.ghostArt(0);
-  assert.doesNotMatch(g, /fill="#06060f"/, 'no dark silhouette body');
-  assert.match(g, /fill="#eef8ff"/);
-  const css = read('src/styles.css');
-  const w = parseFloat(cssRule(css.slice(css.lastIndexOf('Polish pass 4')), '.gh svg').match(/--cw\) \* ([\d.]+)/)[1]);
-  assert.ok(w >= 1.3 * 1.5 - 0.01, `ghost width ${w} cells`);
-  assert.match(cssRule(css.slice(css.lastIndexOf('Polish pass 4')), '.gh svg'), /drop-shadow\(0 0 14px rgba\(127, 243, 255, \.85\)\)/);
-  assert.ok(ratioOf('#ffffff', '#000000') >= 4.5);
-  assert.ok(ratioOf('#7fe9ff', '#000000') >= 4.5, 'timer border on black');
-});
-
-test('polish 4: colder night UI, stronger vignette, blackout flicker, handprints, wail sound', async () => {
-  const css = read('src/styles.css');
-  const p4 = css.slice(css.lastIndexOf('Polish pass 4'));
-  assert.match(p4, /\.theme-night \.panel, \.theme-night \.hud/);
-  assert.match(p4, /\.theme-night \.ticket \{[^}]*background: #0c1630/);
-  assert.match(p4, /rgba\(2, 4, 16, \.8\) 100%/, 'vignette is darker at the edges than before (.6)');
-  assert.match(p4, /@keyframes blackout/);
-  assert.match(p4, /\.theme-night \.dim::after \{ animation: lampflick 7s infinite, blackout 23s infinite/);
-  assert.match(css, /\.reduce \*, \.reduce \*::before, \.reduce \*::after \{ animation: none !important/, 'blackout stops with reduce motion');
-  // night ticket text stays AA
-  assert.ok(ratioOf('#e9eeff', '#0c1630') >= 4.5);
-  assert.ok(ratioOf('#e9eeff', '#0d1a38') >= 4.5);
-  const demo = makeDemoCampaign();
-  const night = beginStage(demo, 3, DEFAULT_POLICY); openShop(night); playTo(night, 400); proceed(night); playTo(night, 30);
-  const html = renderApp(mkApp({ screen: 'play', run: night, campaign: demo }));
-  assert.equal((html.match(/class="hand h\d"><svg class="handsvg"/g) || []).length, 2);
-  assert.equal((html.match(/class="talisman t\d">符/g) || []).length, 3);
-  const day = beginStage(demo, 3, DEFAULT_POLICY); openShop(day);
-  assert.doesNotMatch(renderApp(mkApp({ screen: 'play', run: day, campaign: demo })), /class="hand /);
-  assert.match(read('src/ui/audio.mjs'), /wail: \(\) =>/);
-  assert.match(read('src/main.mjs'), /sfx\('wail', app\.sound\)/);
-  const { sfx } = await import('../src/ui/audio.mjs');
-  assert.doesNotThrow(() => sfx('wail', false));
-  assert.match((await import('../src/ui/art.mjs')).handArt(), /^<svg /);
-});
-
-test('polish 4: phone HUD (goal bar under text, no clipping, bottom room for the fixed bar)', () => {
-  const css = read('src/styles.css');
-  const p4 = css.slice(css.lastIndexOf('Polish pass 4'));
-  assert.match(cssRule(p4, '.stat.goalp .gbar'), /position: static/);
-  assert.match(cssRule(p4, '.stat.goalp'), /flex-direction: column/);
-  assert.match(p4, /\.demobar \{ position: static; \}/, 'demo bar does not cover the HUD on phones');
-  assert.match(p4, /\.hudrow\.top \{ flex-wrap: wrap; \}/);
-  assert.match(p4, /\.app\[data-screen="play"\] \{ padding-bottom: calc\(var\(--bar-h\) \+ env\(safe-area-inset-bottom\)/);
-});
-
-test('polish 4: title has one-line pitch, play + demo first, long text folded away; ghosts are big in the key art', async () => {
-  for (const lang of LANGS) {
-    const html = renderApp(mkApp({ lang }));
-    assert.match(html, /class="pitch1"/);
-    assert.ok(html.indexOf('data-act="demo"') < html.indexOf('<details class="about">'));
-    const before = html.slice(0, html.indexOf('<details class="about">'));
-    assert.doesNotMatch(before, /class="pitch"|class="datanote"|class="foot"/);
-    assert.match(html, /<details class="about">[\s\S]*class="datanote"[\s\S]*class="foot"/);
-  }
-  assert.ok(t('en', 'title.line').length < 80);
-  const title = (await import('../src/ui/art.mjs')).titleArt();
-  const scales = [...title.matchAll(/translate\(\d+ \d+\) scale\(([\d.]+)\)/g)].map((m) => parseFloat(m[1]));
-  assert.ok(scales.length >= 3 && Math.min(...scales) >= 2, `ghost scales ${scales}`);
-});
-
-/* ---------- fix 5: ghosts render above the night overlays ---------- */
-test('fix 5: ghost layer sits above .dim, fog and vignette, outside the floor stacking context; ghosts are light with a cyan outline', async () => {
+/* ---------- ghosts render above the night overlays ---------- */
+test('ghost layer sits above .dim, fog and night decor, below popups and cards; ghosts are light with a cyan outline', async () => {
   const css = read('src/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
   const rule = (sel) => { const m = css.match(new RegExp('(?:^|\\n)' + sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' \\{([^}]*)\\}')); assert.ok(m, `top-level css rule ${sel}`); return m[1]; };
   const z = (sel) => { const m = rule(sel).match(/z-index:\s*(-?\d+)/); assert.ok(m, `${sel} has a z-index`); return Number(m[1]); };
   const ghostZ = z('.ghostlayer');
-  for (const sel of ['.dim', '.fogwrap', '.lamp', '.talisman']) assert.ok(ghostZ > z(sel), `ghost layer (${ghostZ}) above ${sel}`);
-  assert.ok(ghostZ < z('.overlay'), 'dialogs still cover the ghosts');
+  for (const sel of ['.dim', '.fogwrap', '.nightdecor']) assert.ok(ghostZ > z(sel), `ghost layer (${ghostZ}) above ${sel}`);
+  for (const sel of ['.pop', '.scr', '.overlay']) assert.ok(ghostZ < z(sel), `${sel} covers the ghosts`);
   const gl = rule('.ghostlayer');
-  assert.match(gl, /position: absolute/);
   assert.match(gl, /filter: none/);
   assert.match(gl, /mix-blend-mode: normal/);
-  // no ancestor may form a stacking context or darken: .floorwrap and .scene carry no z-index/filter/transform/opacity/blend
-  for (const sel of ['.floorwrap', '.scene']) assert.doesNotMatch(rule(sel), /z-index|filter|transform|opacity|mix-blend-mode|isolation/, sel);
-  assert.ok(!css.includes('.scene.hit {'), 'the shake does not transform the shared ancestor');
-  // the .gh svg (last rule wins) is fully opaque, glows cyan
-  const ghSvg = [...css.matchAll(/(?:^|\n)\.gh svg \{([^}]*)\}/g)].pop()[1];
-  assert.match(ghSvg, /opacity: 1/);
-  assert.match(ghSvg, /drop-shadow\(0 0 14px rgba\(127, 243, 255, \.85\)\)/);
+  assert.match(rule('.guestlayer'), /position: absolute/);
 
-  // markup: ghosts are inside .ghostlayer, never inside .floor
   const demo = makeDemoCampaign();
   const night = beginStage(demo, 3, DEFAULT_POLICY); openShop(night); playTo(night, 400); proceed(night); playTo(night, 90);
   const html = renderApp(mkApp({ screen: 'play', run: night, campaign: demo }));
-  const m = html.match(/<div class="floorwrap"><div class="floor"([\s\S]*?)<\/div><div class="ghostlayer" style="--w:\d+;--h:\d+" aria-hidden="true">([\s\S]*?)<\/div><\/div><\/div>/);
-  assert.ok(m, 'floor and ghost layer are siblings');
-  assert.doesNotMatch(m[1], /class="gh/, 'no ghost inside the floor');
-  assert.match(m[2], /<span data-oid="g\d+" class="gh"/);
-  assert.match(html, /class="gh" style="--gx:\d+%;--gy:\d+%"><b class="gt"><span class="gi">[👻👺🏮]<\/span> \d+m left<\/b><svg class="ghostsvg g\d"/u);
+  const floor = html.slice(html.indexOf('<div class="floor"'), html.indexOf('<div class="guestlayer'));
+  assert.doesNotMatch(floor, /class="gh/, 'no ghost inside the floor');
+  assert.match(html, /<div class="guestlayer ghostlayer" style="left:\d+px;top:\d+px;width:\d+px;height:[\d.]+px;--u:[\d.]+px" role="group"[^>]*>[\s\S]*<button data-oid="g\d+" class="gh/);
   const day = beginStage(demo, 3, DEFAULT_POLICY); openShop(day);
-  assert.doesNotMatch(renderApp(mkApp({ screen: 'play', run: day, campaign: demo })), /class="ghostlayer"/);
+  const dh = renderApp(mkApp({ screen: 'play', run: day, campaign: demo }));
+  assert.doesNotMatch(dh, /ghostlayer/);
+  assert.match(dh, /<div class="guestlayer" /);
 
-  // art: light body fill, cyan outline, black hair, translucency only at the hem
   const art = await import('../src/ui/art.mjs');
   assert.ok(lumOf(art.GHOST_BODY) > 0.85, `ghost body ${art.GHOST_BODY} is light`);
-  assert.equal(art.GHOST_BODY, '#eef8ff');
   assert.equal(art.GHOST_LINE, '#7ff3ff');
-  for (const k of [0, 1, 2]) {
-    const g = art.ghostArt(k);
-    for (const b of g.matchAll(/class="body" d="[^"]+" fill="(#[0-9a-f]{6})" stroke="(#[0-9a-f]{6})"/g)) {
-      assert.ok(lumOf(b[1]) > 0.85, `ghost ${k} body fill ${b[1]} is light`);
-      assert.equal(b[2], '#7ff3ff');
-    }
-    assert.equal((g.match(/fill-opacity/g) || []).length, 1, 'only the hem is translucent');
-    assert.match(g, /class="hem"[^>]*fill-opacity="\.55"/);
-    assert.match(g, /fill="#05050a"/, 'long black hair');
-    assert.match(g, /class="eye"[^>]*fill="#05070d"/, 'dark hollow eyes');
-  }
   assert.match(art.ghostArt(0, true), /class="ghostsvg g0 cursed"[\s\S]*class="eye"[^>]*fill="#ff2a2a"/, 'cursed ghost is red-eyed');
+  assert.match(rule('.gh .ghostimg'), /drop-shadow\(0 0 6px #9fe8ff\)/);
 
-  // cursed: timer ran out -> the ghost stays briefly with red eyes and a "Cursed!" pill
-  // The fixture runs with agents, so the Order agent has already queued or started the ghosts. Take any ghost whose timer is still
-  // running (not yet served or cursed), preferring one that is not about to finish cooking, and let its timer run out.
+  // cursed: timer ran out -> the ghost stays briefly with a "Cursed!" pill and can no longer be tapped
   const pending = night.orders.filter((o) => o.channel === 'ghost' && ['new', 'queued', 'working', 'cooking'].includes(o.state));
   const g = ['new', 'queued', 'cooking', 'working'].map((s) => pending.find((o) => o.state === s)).find(Boolean);
   assert.ok(g, 'a ghost that is still waiting');
@@ -880,22 +672,16 @@ test('fix 5: ghost layer sits above .dim, fog and vignette, outside the floor st
   g.patienceLeft = 1; tick(night);
   assert.equal(g.state, 'left');
   const ch = renderApp(mkApp({ screen: 'play', run: night, campaign: demo }));
-  assert.match(ch, new RegExp(`data-oid="g${g.id}" class="gh cursed"[^>]*><b class="gt"><span class="gi">💀</span> Cursed!</b><svg class="ghostsvg g\\d cursed"`));
+  assert.match(ch, new RegExp(`data-oid="g${g.id}" class="gh cursed"[^>]* disabled><span class="obub">[\\s\\S]*?</span><b class="gt"><span class="gi">💀</span> Cursed!</b><span class="ghostimg creepy"`));
   assert.match(renderApp(mkApp({ screen: 'play', run: night, campaign: demo, lang: 'ko' })), /저주!/);
-  assert.match(read('src/main.mjs'), /if \(f\.key === 'cursed'\) \{ app\.hit = true;/, 'curse shakes the board');
 
   // arrival flash: only at night, never with reduced motion
   assert.match(renderApp(mkApp({ screen: 'play', run: night, campaign: demo, flash: true })), /class="ghflash"/);
   assert.doesNotMatch(renderApp(mkApp({ screen: 'play', run: night, campaign: demo, flash: true, reduce: true })), /class="ghflash"/);
   assert.doesNotMatch(renderApp(mkApp({ screen: 'play', run: day, campaign: demo, flash: true })), /class="ghflash"/);
   assert.match(css, /\.reduce \.ghflash \{ display: none; \}/);
-  assert.match(css, /prefers-reduced-motion: reduce\) \{ \.ghflash \{ display: none; \} \}/);
+  assert.match(css, /prefers-reduced-motion: reduce\) \{[^@]*\.ghflash \{ display: none; \}/);
   assert.match(read('src/main.mjs'), /app\.flash = true; flashUntil/);
-  assert.match(rule('.gh'), /animation: ghin/, 'fade/scale-in on arrival');
-
-  // darker night floor, station labels stay AA on an opaque pill
-  assert.match(rule('.theme-night .scene .floor'), /linear-gradient\(#0a1027, #050816\)/);
-  assert.match(rule('.theme-night .scene .st .lb'), /background: #0a1028; color: #e9eeff/);
+  assert.match(rule('.theme-night .st .lb'), /background: #0a1028; color: #e9eeff/);
   assert.ok(ratioOf('#e9eeff', '#0a1028') >= 4.5, 'station label AA');
-  assert.ok(lumOf('#eef8ff') / Math.max(lumOf('#0a1027'), 1e-6) > 50, 'ghosts pop against the floor');
 });

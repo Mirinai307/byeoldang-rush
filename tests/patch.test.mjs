@@ -134,6 +134,8 @@ test('patch: a toast with new text is a fresh node, an unchanged toast is kept',
 
 test('patch: ghost and toast markup keep what the keyed patcher relies on', () => {
   const views = readFileSync(new URL('../src/ui/views.mjs', import.meta.url), 'utf8');
-  assert.match(views, /<span data-oid="g\$\{o\.id\}" class="gh/);
+  assert.match(views, /<button data-oid="g\$\{o\.id\}" class="gh/);
+  assert.match(views, /<button data-oid="o\$\{o\.id\}" class="guest/, 'day guests are keyed too');
+  assert.match(views, /<span class="coinpop" data-oid="c\$\{x\.id\}"/, 'coin pops are keyed so their float animation is not restarted');
   assert.doesNotMatch(readFileSync(new URL('../src/ui/patch.mjs', import.meta.url), 'utf8'), /replaceChild/, 'no in-place replacement of subtrees');
 });

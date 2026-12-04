@@ -45,11 +45,62 @@ const SOUNDS = {
   },
 };
 
-export function sfx(name, enabled) {
-  if (!enabled || !SOUNDS[name]) return;
+// Recorded sounds from assets/. Each name falls back to the synthesized sound above if the file cannot play.
+const FILES = {
+  click: ['audio/ui/u.mp3', 0.5],
+  served: ['audio/ui/l.mp3', 0.55],
+  saved: ['audio/ui/h.mp3', 0.55],
+  open: ['audio/ui/m.mp3', 0.5],
+  cursed: ['audio/halloween/halloween_curse_hit_01.ogg', 0.45],
+  stinger: ['audio/halloween/halloween_dread_drone_01.ogg', 0.4],
+  night: ['audio/halloween/halloween_riser_01.ogg', 0.35],
+  wail: ['audio/halloween/halloween_eerie_sparkle_01.ogg', 0.4],
+  sunset: ['audio/halloween/halloween_reverse_riser_01.ogg', 0.35],
+};
+const BGM_FILE = 'audio/bgm/lily-paddling-down-the-stream.ogg';
+const BGM_VOLUME = 0.12;
+const NIGHT_BED = ['audio/halloween/halloween_dread_drone_02.ogg', 0.1];
+const url = (p) => './assets/' + encodeURI(p);
+
+function synth(name) {
   try {
     ctx ||= new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
     SOUNDS[name]();
   } catch { /* audio unavailable: ignore */ }
+}
+
+export function sfx(name, enabled) {
+  if (!enabled || !SOUNDS[name]) return;
+  const f = FILES[name];
+  if (f && typeof Audio === 'function') {
+    try {
+      const a = new Audio(url(f[0]));
+      a.volume = f[1];
+      a.addEventListener('error', () => synth(name), { once: true });
+      const p = a.play();
+      if (p && p.catch) p.catch(() => synth(name));
+      return;
+    } catch { /* fall through to synth */ }
+  }
+  synth(name);
+}
+
+// Background music: low-volume loop by day, a dark bed at night, silent when sound is off. Safe to call every render.
+let music = null, musicMode = 'off';
+function startLoop(file, volume) {
+  const a = new Audio(url(file));
+  a.loop = true; a.volume = volume;
+  const p = a.play();
+  if (p && p.catch) p.catch(() => { if (music === a) music = null; });
+  return a;
+}
+export function setMusic(mode) {
+  if (typeof Audio !== 'function' || mode === musicMode) return;
+  musicMode = mode;
+  try {
+    if (music) { music.pause(); music = null; }
+    if (mode === 'day') music = startLoop(BGM_FILE, BGM_VOLUME);
+    else if (mode === 'night') music = startLoop(NIGHT_BED[0], NIGHT_BED[1]);
+  } catch { music = null; }
 }

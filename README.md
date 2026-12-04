@@ -187,6 +187,13 @@ tests/                node:test suite
 .kiro/                steering, spec, hook, agent
 ```
 
+## License & Credits
+
+- **Code**: MIT (see `LICENSE`). This covers everything under `src/`, `scripts/`, `tests/`, `index.html` and the docs.
+- **Assets**: the isometric sprites and audio under `assets/` are third-party works. They keep their own licenses (CC0 or CC BY 4.0) and are **not** covered by the MIT license. Authors, licenses and source links are in [`assets/CREDITS.md`](assets/CREDITS.md), with the original license texts in `assets/licenses/`. The title screen has a **Credits** link that shows the same list in the game.
+- CC BY 4.0 assets (UI sounds, music, Halloween sounds) require attribution, which the Credits window and `assets/CREDITS.md` provide.
+- Asset paths are relative (`./assets/...`), so the game also works from a GitHub Pages sub-path such as `/byeoldang-rush/`.
+
 ## License
 
 MIT. Add a `LICENSE` file with the MIT text and your name before publishing.
