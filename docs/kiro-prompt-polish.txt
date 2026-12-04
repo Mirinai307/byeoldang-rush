@@ -1,0 +1,8 @@
+Polish pass for Byeoldang Rush (read .kiro/steering/judging.md, RESULT.md). A real-browser check by the owner's agent found (screenshots docs/img/demo1.png, demo2.png, night.png): the game works end-to-end with no console errors, but looks like a prototype. Fix, keeping all tests green (npm test) and adding tests where possible:
+1) Served-order toasts stack and cover the board/log: show max 2, auto-dismiss, place them in a non-overlapping corner.
+2) Shop grid feels empty/board-game-like: add environment detail with CSS/SVG only (counter, wall with menu board in Korean+English, door, window light that changes with time, tables with seated customers, customer queue at door, delivery rider icon at door when waiting).
+3) Staff movement must be visible: smooth CSS transition between tiles, walking bob, carried-item icon, speech bubble with current task; idle state correct when a task is queued.
+4) Night must feel scary yet readable: dark palette, vignette + flicker (off under reduce motion), ghost customers floating in, cursed station glow, eerie stinger sound when muted is off. Keep numbers readable (contrast AA).
+5) Small labels (stock counts, station labels, log) larger and clearer; remove the stray dotted edge/handle on tickets.
+6) 390px mobile layout: board fits, panels stack, no horizontal scroll.
+Only write inside allowed paths. Update RESULT.md with what changed. Reply with a short summary.

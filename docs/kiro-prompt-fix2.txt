@@ -1,0 +1,6 @@
+Layout regression after design pass 2, measured in a real Chromium at 1280x800 (play screen, demo stage 3):
+- .shopfront is 737x876 px (should be a compact strip, ~150-190 px tall). It pushes .floor (737x429) to y=1031, below the fold, so judges see only a wall.
+- .menuboard renders ~36 px wide: Korean names wrap one character per line, English/prices spill out.
+- .counter is 703 px wide starting at x=291, overflowing the 737 px boardwrap.
+- On 390x844 mobile the same: huge empty wall, floor squeezed at the bottom, fixed bottom control bar covers the cook.
+Find the CSS grid/flex cause in .shopfront (likely grid-template/areas or an intrinsic SVG/img size, or min-width:auto on children) and fix it so: shopfront = one row [window | menu board (>=40% width, readable, no mid-word wrapping: word-break keep-all for Korean) | door+queue], counter strip under it, total height <= 190 px desktop and <= 150 px mobile; the floor is visible above the fold on 1280x800 (floor top <= 360 px) and on 390x844; the mobile bottom bar must not cover the board (add bottom padding equal to its height). Add a CSS-rule test that pins these constraints (e.g. word-break: keep-all on .menuboard, max-height on .shopfront, padding-bottom for the fixed bar). Keep npm test green. Update RESULT.md. Reply briefly.

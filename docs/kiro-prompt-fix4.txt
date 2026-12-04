@@ -1,0 +1,6 @@
+Night ghosts still read as dark blue-gray in a real Chromium screenshot (1280x800, demo stage 3 night): .ghostsvg elements render at 78x116 px, opacity 0.96, on the floor near the tables, but an independent reviewer says "translucent blue-gray bodies and dark faces blend into the dim floor; not clearly visible", horror 3/10. Likely cause: the night overlays (.dim, vignette, fog, lamp cone, theme-night filters/blend modes) are stacked ABOVE the ghosts or a parent filter darkens them. Fix root cause:
+- Ghost layer must render above .dim/fog/vignette (own stacking context, higher z-index, no inherited filter/blend darkening).
+- Ghost body: near-white (#eef8ff) fill with cyan (#7ff3ff) outline, drop-shadow glow 0 0 14px rgba(127,243,255,.85), dark hollow eyes, long black hair strands (gwisin), slight transparency only at the hem.
+- On arrival: fade/scale-in plus a brief screen flash; when cursed (timer runs out), ghost turns red-eyed and the board does a short shake (reduce-motion: no shake/flash).
+- Darken the floor slightly more at night (but keep station labels AA) so the ghosts pop.
+Add a test that the ghost layer z-index is above .dim/.fog/vignette and that ghost fill is a light color. Keep npm test green. Update RESULT.md. Reply briefly.

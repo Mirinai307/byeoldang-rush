@@ -1,0 +1,21 @@
+{
+  "id": "lunch-rush-v1",
+  "menuSource": { "type": "printed_menu", "date": "2026-11-29", "channel": "onsite", "fields": ["name", "priceKrw"] },
+  "simulationSource": "assumed_demo_not_measured",
+  "stations": ["heat", "fryer", "pack"],
+  "targetMinutes": 12,
+  "menu": [
+    { "id": "original", "name": "별당 원조 떡볶이", "priceKrw": 5000, "steps": [{"station":"heat","minutes":4},{"station":"pack","minutes":1}] },
+    { "id": "fishcake-tteokbokki", "name": "별당 튀김오뎅 폭탄 떡볶이", "priceKrw": 8500, "steps": [{"station":"heat","minutes":4},{"station":"fryer","minutes":3},{"station":"pack","minutes":1}] },
+    { "id": "gimmari", "name": "바삭바삭한 김말이", "priceKrw": 1000, "steps": [{"station":"fryer","minutes":3},{"station":"pack","minutes":1}] }
+  ],
+  "orders": [
+    {"id":"O1","menuId":"original","arrivalMinute":0},
+    {"id":"O2","menuId":"fishcake-tteokbokki","arrivalMinute":1},
+    {"id":"O3","menuId":"gimmari","arrivalMinute":3}
+  ],
+  "variants": [
+    {"id":"A","label":"혼자 운영","packingHelper":false},
+    {"id":"B","label":"포장 지원 추가","packingHelper":true}
+  ]
+}

@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+*.log
+private-data/
+*.csv
+*.xlsx
+*.xls
+*.sqlite*
+playwright-report/
+test-results/
+# private working notes (not part of the entry)
+docs/HANDOFF.md
+docs/HANDOFF.draft.md
+docs/kiroween-checklist.md
+docs/plan-v2-draft.md
+docs/field-calibration.md

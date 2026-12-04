@@ -1,0 +1,46 @@
+{
+  "name": "builder",
+  "description": "Byeoldang Rush builder: writes only allowed project paths; shell only node/npm test.",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash"
+  ],
+  "allowedTools": [
+    "fs_read"
+  ],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": [
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/package.json",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/index.html",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/src/**",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/scripts/**",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/tests/**",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/data/**",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/RESULT.md",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/README.md",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/.kiro/specs/**",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/.kiro/steering/**",
+        "C:/Users/virgi/Desktop/suwon-byeoldang-sim/.kiro/hooks/**"
+      ]
+    },
+    "execute_bash": {
+      "allowedCommands": [
+        "node .*",
+        "npm test.*",
+        "npm run .*"
+      ],
+      "deniedCommands": [
+        "npm (install|i|ci) .*",
+        "npx .*",
+        "git .*",
+        "curl .*",
+        "rm .*",
+        "del .*",
+        "powershell.*",
+        "pwsh.*"
+      ]
+    }
+  }
+}

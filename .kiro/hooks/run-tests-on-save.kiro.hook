@@ -1,0 +1,14 @@
+{
+  "name": "Run tests on save",
+  "description": "When an engine, UI or test module is saved, run the node:test suite and fix any failure.",
+  "version": "1",
+  "enabled": true,
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*.mjs", "tests/**/*.mjs"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run npm test and fix failures"
+  }
+}
